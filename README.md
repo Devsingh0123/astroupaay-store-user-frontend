@@ -8,7 +8,7 @@ Customer-facing Next.js 16 storefront for the **AstroUpaay Store E-commerce Plat
 
 - **Framework**: Next.js `16.4.6` (App Router, `src/` directory, React `19.3.0`)
 - **Language**: TypeScript `5` (`"strict": true`)
-- **Styling & UI**: Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`), shadcn/ui (`base-nova` over `@base-ui/react`), `lucide-react`, Framer Motion (`motion`)
+- **Styling & UI**: Tailwind CSS `4.3.3` (`@tailwindcss/postcss`), shadcn/ui (`base-nova` over `@base-ui/react`), `lucide-react`, Framer Motion (`motion`)
 - **Global Client State**: Redux Toolkit (`@reduxjs/toolkit`, `react-redux`) with Next.js App Router-safe `makeStore()` (`src/store/`)
 - **Client Server-State & Caching**: TanStack React Query (`@tanstack/react-query`, `src/lib/query/`, `src/hooks/`)
 - **HTTP Transport**: Centralized Axios client (`src/lib/api/axios.ts`) with `HttpOnly` cookie credentials, `ApiClientError` normalization, single-flight `401` session refresh, and stateless server Axios instances for RSC loaders (`src/lib/api/server-catalog.ts`, `src/lib/api/server-auth.ts`)
