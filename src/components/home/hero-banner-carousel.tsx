@@ -1,0 +1,285 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+import { resolveSafeCtaHref, type SafeCtaHref } from "@/lib/homepage";
+import {
+  DEFAULT_COUNTRY,
+  localizePath,
+  type MarketCountry,
+} from "@/lib/market";
+import type { BannerItem } from "@/types/banner";
+import { Container } from "@/components/ui/container";
+import { ResponsiveBannerImage } from "@/components/ui/responsive-banner-image";
+
+export interface HeroBannerCarouselProps {
+  banners: BannerItem[];
+  country?: MarketCountry;
+}
+
+const AUTOPLAY_INTERVAL_MS = 4000;
+const SWIPE_THRESHOLD_PX = 48;
+const HERO_CTA_CLASS =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-gold px-7 text-sm font-semibold text-primary transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50";
+
+function HeroCtaLink({ cta, label }: { cta: SafeCtaHref; label: string }) {
+  if (cta.isExternal) {
+    return (
+      <a
+        href={cta.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={HERO_CTA_CLASS}
+      >
+        <span>{label}</span>
+        <ArrowRight aria-hidden="true" className="size-4" />
+      </a>
+    );
+  }
+
+  return (
+    <Link href={cta.href} className={HERO_CTA_CLASS}>
+      <span>{label}</span>
+      <ArrowRight aria-hidden="true" className="size-4" />
+    </Link>
+  );
+}
+
+export function HeroBannerCarousel({
+  banners,
+  country = DEFAULT_COUNTRY,
+}: HeroBannerCarouselProps) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const touchStartX = useRef<number | null>(null);
+
+  const count = banners.length;
+  const safeIndex = count > 0 ? activeIndex % count : 0;
+  const currentBanner = banners[safeIndex];
+  const hasMultiple = count > 1;
+
+  const goToSlide = useCallback(
+    (nextIndex: number, announceChange = true) => {
+      if (count <= 1) {
+        return;
+      }
+      const normalized = ((nextIndex % count) + count) % count;
+      setActiveIndex(normalized);
+      if (announceChange) {
+        const target = banners[normalized];
+        setAnnouncement(
+          `Showing banner ${normalized + 1} of ${count}: ${target.title}`
+        );
+      }
+    },
+    [banners, count]
+  );
+
+  const shouldAutoRotate =
+    hasMultiple && !isHovered && !isFocused && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (!shouldAutoRotate) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, AUTOPLAY_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [shouldAutoRotate, count]);
+
+  if (!currentBanner) {
+    return null;
+  }
+
+  const rawCta = resolveSafeCtaHref(currentBanner.ctaUrl);
+  const cta = rawCta
+    ? {
+        ...rawCta,
+        href: rawCta.isExternal
+          ? rawCta.href
+          : localizePath(rawCta.href, country),
+      }
+    : null;
+  const ctaLabel = currentBanner.ctaLabel?.trim() || "Explore Collection";
+
+  const prevIndex = count > 1 ? (safeIndex - 1 + count) % count : 0;
+  const nextIndex = count > 1 ? (safeIndex + 1) % count : 0;
+
+  return (
+    <section
+      aria-roledescription={hasMultiple ? "carousel" : undefined}
+      aria-label="Storefront highlights"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setIsFocused(false);
+        }
+      }}
+      onKeyDown={(event) => {
+        if (!hasMultiple) {
+          return;
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          goToSlide(safeIndex - 1, true);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          goToSlide(safeIndex + 1, true);
+        }
+      }}
+      onTouchStart={(event) => {
+        touchStartX.current = event.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(event) => {
+        if (!hasMultiple || touchStartX.current === null) {
+          return;
+        }
+        const deltaX =
+          (event.changedTouches[0]?.clientX ?? touchStartX.current) -
+          touchStartX.current;
+        touchStartX.current = null;
+        if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
+          goToSlide(deltaX < 0 ? safeIndex + 1 : safeIndex - 1, true);
+        }
+      }}
+      className="relative overflow-hidden bg-primary text-primary-foreground"
+    >
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </div>
+
+      {/* Full-Bleed Art-Directed Banner Media (mounts active + adjacent slides only) */}
+      <div className="relative min-h-[500px] sm:min-h-[540px] lg:min-h-[600px]">
+        {banners.map((banner, index) => {
+          const isActive = index === safeIndex;
+          const isMounted =
+            !hasMultiple ||
+            isActive ||
+            index === prevIndex ||
+            index === nextIndex;
+
+          if (!isMounted) {
+            return null;
+          }
+
+          const bannerAlt = banner.altText?.trim() || banner.title;
+
+          return (
+            <motion.div
+              key={banner.id}
+              aria-hidden={!isActive || undefined}
+              initial={false}
+              animate={{ opacity: isActive ? 1 : 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: "easeOut" }}
+              className={cn(
+                "absolute inset-0",
+                !isActive && "pointer-events-none"
+              )}
+            >
+              <ResponsiveBannerImage
+                imageUrl={banner.imageUrl}
+                mobileImageUrl={banner.mobileImageUrl}
+                alt={bannerAlt}
+                desktopWidth={1920}
+                desktopHeight={840}
+                mobileWidth={800}
+                mobileHeight={1000}
+                sizes="100vw"
+                isLcp={index === 0}
+              />
+            </motion.div>
+          );
+        })}
+
+        {/* Light Directional Scrim for Text Legibility Without Darkening the Banner */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/55 via-primary/20 via-45% to-transparent lg:bg-gradient-to-r lg:from-primary/55 lg:via-primary/22 lg:via-50% lg:to-transparent"
+        />
+
+        {/* Foreground Content */}
+        <Container
+          className={cn(
+            "relative z-10 flex min-h-[500px] flex-col justify-end pt-12 sm:min-h-[540px] sm:pt-16 lg:min-h-[600px] lg:justify-center lg:py-20",
+            hasMultiple ? "pb-16 sm:pb-18" : "pb-10 sm:pb-14"
+          )}
+        >
+          <div className="max-w-2xl space-y-5">
+            {currentBanner.badgeText ? (
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-primary/75 px-3.5 py-1.5 text-xs font-medium text-gold backdrop-blur-xs">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 rotate-45 bg-gold"
+                />
+                <span>{currentBanner.badgeText}</span>
+              </div>
+            ) : null}
+
+            <h1 className="font-editorial line-clamp-3 text-4xl leading-[1.06] text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)] sm:text-5xl lg:text-[4rem]">
+              {currentBanner.title}
+            </h1>
+
+            {currentBanner.subtitle ? (
+              <p className="line-clamp-3 max-w-xl text-base leading-relaxed text-primary-foreground/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] sm:text-lg">
+                {currentBanner.subtitle}
+              </p>
+            ) : null}
+
+            {cta ? (
+              <div className="pt-1">
+                <HeroCtaLink cta={cta} label={ctaLabel} />
+              </div>
+            ) : null}
+          </div>
+        </Container>
+
+        {/* Centered Slide Dots */}
+        {hasMultiple ? (
+          <div className="absolute inset-x-0 bottom-4 z-20 sm:bottom-5">
+            <Container>
+              <div
+                role="group"
+                aria-label="Banner slide navigation"
+                className="flex flex-wrap items-center justify-center gap-1"
+              >
+                {banners.map((banner, index) => {
+                  const isActive = index === safeIndex;
+                  return (
+                    <button
+                      key={banner.id}
+                      type="button"
+                      onClick={() => goToSlide(index, true)}
+                      aria-label={`Show banner ${index + 1} of ${count}: ${banner.title}`}
+                      aria-current={isActive ? "true" : undefined}
+                      className="inline-flex h-8 items-center justify-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    >
+                      <span
+                        className={cn(
+                          "block h-1.5 rounded-full transition-all duration-300",
+                          isActive
+                            ? "w-6 bg-gold"
+                            : "w-2 bg-primary-foreground/40 hover:bg-primary-foreground/70"
+                        )}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </Container>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}
