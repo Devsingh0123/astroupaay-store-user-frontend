@@ -2,7 +2,7 @@ import type { MarketCountry, MarketCurrency } from "../lib/market";
 import type { ProductDetail, ProductVariantItem } from "./catalog";
 
 /**
- * Minimal reference persisted in `localStorage["japaika_wishlist_v1"]`.
+ * Minimal reference persisted in `localStorage["astroupaay_wishlist_v1"]`.
  * Never stores prices, product titles, or stock counts so stale data can never
  * be treated as authoritative.
  */

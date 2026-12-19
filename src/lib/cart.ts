@@ -13,7 +13,7 @@ import type {
 } from "../types/cart";
 import type { ProductDetail } from "../types/catalog";
 
-export const CART_STORAGE_KEY = "japaika_cart_v1";
+export const CART_STORAGE_KEY = "astroupaay_cart_v1";
 export const CART_STORAGE_VERSION = 1 as const;
 
 const MAX_FALLBACK_QUANTITY = 99;
@@ -102,7 +102,7 @@ function sanitizeMarketBucket(rawBucket: unknown): StoredCartEntry[] {
 }
 
 /**
- * Safely parses `localStorage["japaika_cart_v1"]`, dropping malformed entries,
+ * Safely parses `localStorage["astroupaay_cart_v1"]`, dropping malformed entries,
  * deduplicating variant IDs, and falling back to an empty cart on corruption.
  */
 export function parseStoredCart(raw: string | null): PersistedCartStorage {

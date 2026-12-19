@@ -24,20 +24,18 @@ export interface ComingSoonFeatureInfo {
 }
 
 export const siteConfig = {
-  name: "Japaika",
-  fullName: "Japaika Store",
+  name: "AstroUpaay",
+  fullName: "AstroUpaay Store",
   tagline: "Curated Gemstones, Rudraksha & Sacred Craft",
   description:
     "Curated gemstones, Rudraksha, bracelets, Yantras, and spiritual essentials presented with transparent regional pricing and ethical cultural guidance.",
   ethicalDisclaimer:
     "Traditional spiritual and astrological significance is shared for cultural and personal guidance only and does not represent medical, legal, or guaranteed outcome claims.",
-  supportEmail: "support@japaika.com",
-  whatsappHref: `https://wa.me/919485628238?text=${encodeURIComponent(
-    "Namaste Japaika! I would like to connect regarding Vedic astrology readings and guidance."
-  )}` as string | null,
+  supportEmail: "support@astroupaay.com",
+  whatsappHref: null as string | null,
   brandAssets: {
-    emblem: "/japaikaLogo.svg",
-    wordmark: "/japaikaName.svg",
+    logo: "/astroupaayLogo.svg",
+    emblem: "/astroupaayEmblem.svg",
     footerBg: "/footer-bg.webp",
     whatsappIcon: "/brandLogos/whatsapp.svg",
   },
@@ -45,30 +43,30 @@ export const siteConfig = {
     {
       id: "instagram",
       name: "Instagram",
-      ariaLabel: "Follow Japaika on Instagram",
+      ariaLabel: "Follow AstroUpaay on Instagram",
       iconSrc: "/brandLogos/instagram.svg",
       href: null,
     },
     {
       id: "facebook",
       name: "Facebook",
-      ariaLabel: "Follow Japaika on Facebook",
+      ariaLabel: "Follow AstroUpaay on Facebook",
       iconSrc: "/brandLogos/facebook.svg",
-      href: "https://www.facebook.com/profile.php?id=61597119579147",
+      href: null,
     },
     {
       id: "x",
       name: "X",
-      ariaLabel: "Follow Japaika on X",
+      ariaLabel: "Follow AstroUpaay on X",
       iconSrc: "/brandLogos/x.svg",
       href: null,
     },
     {
       id: "linkedin",
       name: "LinkedIn",
-      ariaLabel: "Follow Japaika on LinkedIn",
+      ariaLabel: "Follow AstroUpaay on LinkedIn",
       iconSrc: "/brandLogos/linkedin-badge.svg",
-      href: "https://www.linkedin.com/company/veltex-services-private-limited-japaika/",
+      href: null,
     },
   ] satisfies SocialLinkItem[],
   appDownloadLinks: [
@@ -108,7 +106,7 @@ export function getComingSoonFeature(
   if (matchedSocial) {
     return {
       id: matchedSocial.id,
-      title: `Japaika on ${matchedSocial.name}`,
+      title: `AstroUpaay on ${matchedSocial.name}`,
       description: `Our official ${matchedSocial.name} community is launching soon. Explore our curated storefront or connect with us anytime.`,
       iconSrc: matchedSocial.iconSrc,
     };
@@ -130,8 +128,8 @@ export function getComingSoonFeature(
   if (matchedApp) {
     return {
       id: matchedApp.id,
-      title: `Japaika on ${matchedApp.store}`,
-      description: `Our ${matchedApp.store} app is arriving soon. Enjoy Japaika's complete curated collection right here in your browser.`,
+      title: `AstroUpaay on ${matchedApp.store}`,
+      description: `Our ${matchedApp.store} app is arriving soon. Enjoy AstroUpaay's complete curated collection right here in your browser.`,
       iconSrc: matchedApp.iconSrc,
       darkBadgeIcon: matchedApp.id === "app-store",
     };

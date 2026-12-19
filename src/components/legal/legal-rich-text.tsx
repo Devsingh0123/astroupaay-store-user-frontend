@@ -6,7 +6,7 @@ export interface LegalRichTextProps {
 }
 
 /**
- * Renders pre-sanitized legal document HTML using Japaika's editorial prose tokens.
+ * Renders pre-sanitized legal document HTML using AstroUpaay's editorial prose tokens.
  */
 export function LegalRichText({ html, className }: LegalRichTextProps) {
   if (!html) {

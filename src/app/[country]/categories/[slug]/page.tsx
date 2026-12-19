@@ -53,7 +53,8 @@ export async function generateMetadata({
   });
   const rawSeoTitle = category.seo.title?.trim();
   const baseTitle =
-    rawSeoTitle?.replace(/\s*[|—–-]\s*japaika$/i, "").trim() || category.name;
+    rawSeoTitle?.replace(/\s*[|—–-]\s*astroupaay(?:\s+store)?$/i, "").trim() ||
+    category.name;
   const title =
     state.page > 1 ? `${baseTitle} — Page ${state.page}` : baseTitle;
   const description =

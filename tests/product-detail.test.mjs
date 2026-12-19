@@ -170,7 +170,7 @@ describe("dynamic product detail sections & metadata helpers", () => {
       '<p onclick="alert(1)">Authentic <strong>royal blue</strong> sapphire.</p>',
       '<script>alert("xss")</script>',
       '<a href="javascript:alert(1)">Bad link</a>',
-      '<a href="https://japaika.com/guide">Read Guide</a>',
+      '<a href="https://astroupaay.com/guide">Read Guide</a>',
       '<table><thead><tr><th colspan="2">Specs</th></tr></thead><tbody><tr><td>Origin</td><td>Ceylon</td></tr></tbody></table>',
     ].join("");
 
@@ -182,7 +182,7 @@ describe("dynamic product detail sections & metadata helpers", () => {
     assert.ok(!clean.includes("javascript:"));
     assert.ok(
       clean.includes(
-        '<a href="https://japaika.com/guide" target="_blank" rel="noopener noreferrer">Read Guide</a>'
+        '<a href="https://astroupaay.com/guide" target="_blank" rel="noopener noreferrer">Read Guide</a>'
       )
     );
     assert.ok(clean.includes('<div class="rich-text-table-wrap"><table>'));
@@ -213,7 +213,7 @@ describe("dynamic product detail sections & metadata helpers", () => {
 
   it("strips duplicate trailing brand suffix from SEO titles", () => {
     assert.equal(
-      stripTrailingBrandTitle("7 Mukhi Rudraksha Bracelet | Japaika", "Fallback"),
+      stripTrailingBrandTitle("7 Mukhi Rudraksha Bracelet | AstroUpaay", "Fallback"),
       "7 Mukhi Rudraksha Bracelet"
     );
     assert.equal(stripTrailingBrandTitle(null, "Fallback"), "Fallback");

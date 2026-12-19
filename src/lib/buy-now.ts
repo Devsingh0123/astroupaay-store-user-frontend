@@ -5,7 +5,7 @@ import {
 } from "./market";
 import type { StoredCartEntry } from "../types/cart";
 
-export const BUY_NOW_STORAGE_KEY = "japaika_buy_now_v1";
+export const BUY_NOW_STORAGE_KEY = "astroupaay_buy_now_v1";
 
 export type CheckoutMode = "cart" | "buy-now";
 

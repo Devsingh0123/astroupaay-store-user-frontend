@@ -45,9 +45,9 @@ function readWishlistFromLocalStorage() {
 
 /**
  * Coordinates browser-side runtime hydration & cross-tab sync for:
- * 1. Auth session hint (`japaika_session_hint`)
- * 2. Browser-first cart references (`japaika_cart_v1`)
- * 3. Browser-first wishlist references (`japaika_wishlist_v1`)
+ * 1. Auth session hint (`astroupaay_session_hint`)
+ * 2. Browser-first cart references (`astroupaay_cart_v1`)
+ * 3. Browser-first wishlist references (`astroupaay_wishlist_v1`)
  *
  * All three subsystems are strictly independent: auth changes never mutate cart or wishlist state.
  */

@@ -33,9 +33,9 @@ describe("market URL and preference helpers", () => {
     assert.equal(localizePath("/products", "US"), "/us/products");
     assert.equal(localizePath("/in/products?sort=price_asc", "US"), "/us/products?sort=price_asc");
     assert.equal(localizePath("/#collections", "US"), "/us#collections");
-    assert.equal(localizePath("#japaika-standard", "US"), "#japaika-standard");
+    assert.equal(localizePath("#astroupaay-standard", "US"), "#astroupaay-standard");
     assert.equal(localizePath("https://example.com", "US"), "https://example.com");
-    assert.equal(localizePath("mailto:support@japaika.com", "IN"), "mailto:support@japaika.com");
+    assert.equal(localizePath("mailto:support@astroupaay.com", "IN"), "mailto:support@astroupaay.com");
 
     assert.equal(stripCountryPrefix("/in"), "/");
     assert.equal(stripCountryPrefix("/us"), "/");

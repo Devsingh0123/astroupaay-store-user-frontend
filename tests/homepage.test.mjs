@@ -56,8 +56,8 @@ describe("resolveSafeCtaHref", () => {
   });
 
   it("accepts explicit http/https URLs", () => {
-    assert.deepEqual(resolveSafeCtaHref("https://japaika.com/guide"), {
-      href: "https://japaika.com/guide",
+    assert.deepEqual(resolveSafeCtaHref("https://astroupaay.com/guide"), {
+      href: "https://astroupaay.com/guide",
       isExternal: true,
     });
     assert.deepEqual(resolveSafeCtaHref("http://localhost:3000/products"), {
@@ -78,10 +78,10 @@ describe("resolveSafeCtaHref", () => {
 
 describe("isNextOptimizedImageUrl", () => {
   it("allows local paths and Cloudinary HTTPS URLs", () => {
-    assert.equal(isNextOptimizedImageUrl("/japaikaLogo.svg"), true);
+    assert.equal(isNextOptimizedImageUrl("/astroupaayLogo.svg"), true);
     assert.equal(
       isNextOptimizedImageUrl(
-        "https://res.cloudinary.com/demo/image/upload/v1/japaika-ecom/banners/hero.webp"
+        "https://res.cloudinary.com/demo/image/upload/v1/astroupaay-ecom/banners/hero.webp"
       ),
       true
     );
@@ -100,10 +100,10 @@ describe("isNextOptimizedImageUrl", () => {
 });
 
 describe("buildMarqueeItems", () => {
-  it("returns the curated factual Japaika marquee items without unverified claims", () => {
+  it("returns the curated factual AstroUpaay marquee items without unverified claims", () => {
     const items = buildMarqueeItems();
     assert.equal(items.length, 8);
-    assert.equal(items[0], "Japaika Atelier");
+    assert.equal(items[0], "AstroUpaay Atelier");
     assert.ok(items.includes("Transparent USD Pricing"));
     assert.ok(buildMarqueeItems([], "IN").includes("Transparent GST Pricing"));
     for (const item of items) {

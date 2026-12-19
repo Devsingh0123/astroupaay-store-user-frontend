@@ -130,7 +130,7 @@ describe("centralized Axios client", () => {
         return makeSuccessResponse(config, {
           user: {
             id: "user-1",
-            email: "buyer@japaika.com",
+            email: "buyer@astroupaay.com",
             fullName: "Ananya",
             phone: null,
             isEmailVerified: true,
@@ -202,7 +202,7 @@ describe("centralized Axios client", () => {
     await assert.rejects(
       () =>
         apiPost("/auth/verify-otp", {
-          email: "buyer@japaika.com",
+          email: "buyer@astroupaay.com",
           otp: "000000",
         }),
       (error) => {

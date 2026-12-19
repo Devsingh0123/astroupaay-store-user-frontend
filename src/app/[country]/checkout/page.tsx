@@ -8,7 +8,7 @@ import { CheckoutClient } from "@/components/checkout/checkout-client";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Complete your Japaika order securely with Razorpay.",
+  description: "Complete your AstroUpaay order securely with Razorpay.",
   robots: { index: false, follow: false },
 };
 

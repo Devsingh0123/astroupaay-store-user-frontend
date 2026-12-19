@@ -268,7 +268,7 @@ export function HeaderClient({
               </Button>
             </div>
 
-            {/* Official Japaika Brand Logo */}
+            {/* Official AstroUpaay Brand Logo */}
             <div className="flex shrink-0 items-center">
               <BrandLogo size="md" preload href={localizePath("/", country)} />
             </div>
@@ -413,7 +413,7 @@ export function HeaderClient({
                   })
                 ) : (
                   <Link
-                    href={localizePath("/#japaika-standard", country)}
+                    href={localizePath("/#astroupaay-standard", country)}
                     className="inline-flex h-9 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium text-foreground/90 transition-colors hover:bg-secondary/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     Our Standards

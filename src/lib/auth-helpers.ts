@@ -7,7 +7,7 @@ import {
   type MarketCountry,
 } from "./market";
 
-export const AUTH_SESSION_HINT_KEY = "japaika_session_hint";
+export const AUTH_SESSION_HINT_KEY = "astroupaay_session_hint";
 export const OTP_LENGTH = 6;
 export const DEFAULT_OTP_EXPIRY_SECONDS = 600;
 export const DEFAULT_OTP_COOLDOWN_SECONDS = 60;
@@ -74,9 +74,9 @@ export function resolveSafeRedirectPath(
   }
 
   try {
-    const parsed = new URL(trimmed, "https://japaika.local");
+    const parsed = new URL(trimmed, "https://astroupaay.local");
     if (
-      parsed.origin !== "https://japaika.local" ||
+      parsed.origin !== "https://astroupaay.local" ||
       !parsed.pathname.startsWith("/") ||
       parsed.pathname.startsWith("//")
     ) {

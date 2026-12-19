@@ -91,7 +91,7 @@ export async function SiteFooter({
               </div>
 
               <nav
-                aria-label="Japaika social media"
+                aria-label="AstroUpaay social media"
                 className="flex flex-wrap items-center gap-1.5"
               >
                 {siteConfig.socialLinks.map((social) => {
@@ -168,7 +168,7 @@ export async function SiteFooter({
               <div className="space-y-2.5 text-sm text-muted-foreground">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <a
-                    href={`mailto:${siteConfig.supportEmail}?subject=${encodeURIComponent("Japaika Store Inquiry")}`}
+                    href={`mailto:${siteConfig.supportEmail}?subject=${encodeURIComponent("AstroUpaay Store Inquiry")}`}
                     className="inline-flex min-h-8 items-center gap-2 font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
                     <Mail

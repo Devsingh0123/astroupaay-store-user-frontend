@@ -265,14 +265,17 @@ export function getStockStatusSummary(
 }
 
 /**
- * Strips duplicate trailing `| Japaika` brand suffixes from SEO titles before
- * Next.js layout template `%s | Japaika` is applied.
+ * Strips duplicate trailing `| AstroUpaay` (or `| AstroUpaay Store`) brand suffixes from SEO titles before
+ * Next.js layout template `%s | AstroUpaay` is applied.
  */
 export function stripTrailingBrandTitle(
   rawTitle: string | null | undefined,
   fallback: string
 ): string {
-  const cleaned = rawTitle?.trim().replace(/\s*[|—–-]\s*japaika$/i, "").trim();
+  const cleaned = rawTitle
+    ?.trim()
+    .replace(/\s*[|—–-]\s*astroupaay(?:\s+store)?$/i, "")
+    .trim();
   return cleaned || fallback;
 }
 

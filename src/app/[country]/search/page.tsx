@@ -20,8 +20,8 @@ export async function generateMetadata({
   return {
     title: q ? `Search: "${q}"` : "Search Collection",
     description: q
-      ? `Search results for ${q} across Japaika gemstones, Rudraksha, bracelets, and sacred essentials.`
-      : "Search gemstones, Rudraksha, bracelets, and traditional spiritual essentials on Japaika.",
+      ? `Search results for ${q} across AstroUpaay gemstones, Rudraksha, bracelets, and sacred essentials.`
+      : "Search gemstones, Rudraksha, bracelets, and traditional spiritual essentials on AstroUpaay.",
     robots: {
       index: false,
       follow: true,

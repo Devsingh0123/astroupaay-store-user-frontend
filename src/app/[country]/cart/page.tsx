@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   return {
     title: "Shopping Cart",
-    description: "Review items saved in your Japaika shopping cart.",
+    description: "Review items saved in your AstroUpaay shopping cart.",
     alternates: {
       canonical: localizePath("/cart", country),
     },

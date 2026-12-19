@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "My Account",
   description:
-    "Manage your Japaika profile, saved shipping addresses, and active authentication sessions.",
+    "Manage your AstroUpaay profile, saved shipping addresses, and active authentication sessions.",
   robots: { index: false, follow: false },
 };
 

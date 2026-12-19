@@ -135,7 +135,7 @@ export function isNextOptimizedImageUrl(
 }
 
 const BASE_MARQUEE_MESSAGES = [
-  "Japaika Atelier",
+  "AstroUpaay Atelier",
   "Curated Gemstones",
   "Rudraksha & Malas",
   "Sacred Bracelets",
@@ -145,7 +145,7 @@ const BASE_MARQUEE_MESSAGES = [
 ] as const;
 
 /**
- * Builds factual, BR-09-compliant marquee phrases combining core Japaika
+ * Builds factual, BR-09-compliant marquee phrases combining core AstroUpaay
  * collection pillars with any distinct live storefront categories.
  */
 export function buildMarqueeItems(

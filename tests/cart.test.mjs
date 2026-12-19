@@ -377,7 +377,7 @@ describe("Redux store — cartSlice auth independence & overlay coordination", (
     store.dispatch(
       setAuthenticatedUser({
         id: "u1",
-        email: "buyer@japaika.com",
+        email: "buyer@astroupaay.com",
         fullName: "Ananya",
         phone: null,
         isEmailVerified: true,

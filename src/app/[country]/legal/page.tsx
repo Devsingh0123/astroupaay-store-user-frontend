@@ -35,7 +35,7 @@ export async function generateMetadata({
   const { items } = await getStorefrontLegalPages();
   const canonical = localizePath("/legal", country);
   const description =
-    "Read Japaika's published legal policies, terms, privacy commitments, and customer care disclosures.";
+    "Read AstroUpaay's published legal policies, terms, privacy commitments, and customer care disclosures.";
 
   return {
     title: "Legal & Corporate Policies",
@@ -93,7 +93,7 @@ export default async function LegalDirectoryPage({
               Legal &amp; Corporate Policies
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Explore Japaika&apos;s published policies and customer governance
+              Explore AstroUpaay&apos;s published policies and customer governance
               standards.
             </p>
           </header>

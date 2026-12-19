@@ -190,7 +190,7 @@ export async function openRazorpayCheckout(params: {
       key: razorpay.keyId,
       amount: razorpay.amountMinor,
       currency: razorpay.currency,
-      name: "Japaika",
+      name: "AstroUpaay Store",
       description: `Order ${orderNumber}`,
       order_id: razorpay.razorpayOrderId,
       prefill,

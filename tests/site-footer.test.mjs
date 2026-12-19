@@ -16,7 +16,7 @@ function resolvePublicAssetPath(publicUrl) {
 
 describe("siteConfig footer assets and Coming Soon channels", () => {
   it("uses official customer support email and keeps required brandLogos assets on disk", () => {
-    assert.equal(siteConfig.supportEmail, "support@japaika.com");
+    assert.equal(siteConfig.supportEmail, "support@astroupaay.com");
     assert.ok(existsSync(resolvePublicAssetPath(siteConfig.brandAssets.footerBg)));
     assert.ok(existsSync(resolvePublicAssetPath(siteConfig.brandAssets.whatsappIcon)));
 
@@ -41,26 +41,16 @@ describe("siteConfig footer assets and Coming Soon channels", () => {
     assert.deepEqual(appLabels, ["App Store", "Google Play"]);
   });
 
-  it("configures official WhatsApp, Facebook, and canonical LinkedIn URLs", () => {
-    assert.ok(siteConfig.whatsappHref);
-    const waUrl = new URL(siteConfig.whatsappHref);
-    assert.equal(waUrl.origin + waUrl.pathname, "https://wa.me/919485628238");
-    assert.equal(
-      waUrl.searchParams.get("text"),
-      "Namaste Japaika! I would like to connect regarding Vedic astrology readings and guidance."
-    );
+  it("keeps WhatsApp and social links null until AstroUpaay accounts are ready", () => {
+    assert.equal(siteConfig.whatsappHref, null);
 
     const byId = Object.fromEntries(
       siteConfig.socialLinks.map((social) => [social.id, social.href])
     );
-    assert.equal(
-      byId.facebook,
-      "https://www.facebook.com/profile.php?id=61597119579147"
-    );
-    assert.equal(
-      byId.linkedin,
-      "https://www.linkedin.com/company/veltex-services-private-limited-japaika/"
-    );
+    assert.equal(byId.instagram, null);
+    assert.equal(byId.facebook, null);
+    assert.equal(byId.x, null);
+    assert.equal(byId.linkedin, null);
   });
 
   it("maps unlaunched social, support, and app channels to /coming-soon metadata", () => {
@@ -70,7 +60,7 @@ describe("siteConfig footer assets and Coming Soon channels", () => {
     );
 
     const apple = getComingSoonFeature("app-store");
-    assert.equal(apple.title, "Japaika on App Store");
+    assert.equal(apple.title, "AstroUpaay on App Store");
     assert.equal(apple.darkBadgeIcon, true);
     assert.equal(apple.iconSrc, "/brandLogos/apple.svg");
 
@@ -79,7 +69,7 @@ describe("siteConfig footer assets and Coming Soon channels", () => {
     assert.equal(whatsapp.iconSrc, "/brandLogos/whatsapp.svg");
 
     const instagram = getComingSoonFeature("instagram");
-    assert.equal(instagram.title, "Japaika on Instagram");
+    assert.equal(instagram.title, "AstroUpaay on Instagram");
 
     const fallback = getComingSoonFeature("unknown-feature");
     assert.equal(fallback.title, "Something Sacred Is on Its Way");

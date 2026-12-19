@@ -6,7 +6,7 @@ import { OrderDetailClient } from "@/components/orders/order-detail-client";
 
 export const metadata: Metadata = {
   title: "Order Details",
-  description: "View your Japaika order confirmation, status, and receipt.",
+  description: "View your AstroUpaay order confirmation, status, and receipt.",
   robots: { index: false, follow: false },
 };
 

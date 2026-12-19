@@ -264,7 +264,7 @@ export function FaqSection({
                 description={
                   hasActiveFilter
                     ? "Try choosing a different category or clearing your search keywords."
-                    : "Helpful answers about Japaika products and orders will appear here soon."
+                    : "Helpful answers about AstroUpaay products and orders will appear here soon."
                 }
                 action={
                   hasActiveFilter ? (
@@ -300,7 +300,7 @@ export function FaqSection({
             <p className="text-center text-xs leading-relaxed text-muted-foreground sm:text-sm">
               Need personal guidance? Write to{" "}
               <a
-                href={`mailto:${siteConfig.supportEmail}?subject=${encodeURIComponent("Japaika Store Question")}`}
+                href={`mailto:${siteConfig.supportEmail}?subject=${encodeURIComponent("AstroUpaay Store Question")}`}
                 className="inline-flex items-center gap-1 font-medium text-accent underline underline-offset-4 hover:text-accent/80"
               >
                 <Mail aria-hidden="true" className="size-3.5 shrink-0" />

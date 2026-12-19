@@ -128,7 +128,7 @@ export function CartPageClient({ country }: CartPageClientProps) {
           <EmptyState
             icon={<ShoppingBag aria-hidden="true" className="size-6" />}
             title="Your cart is empty"
-            description="Browse Japaika's curated collection of gemstones, Rudraksha, bracelets, and sacred essentials to add items to your cart."
+            description="Browse AstroUpaay's curated collection of gemstones, Rudraksha, bracelets, and sacred essentials to add items to your cart."
             action={
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link

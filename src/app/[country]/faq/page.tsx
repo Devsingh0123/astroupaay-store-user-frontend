@@ -19,7 +19,7 @@ interface FaqPageProps {
 }
 
 const FAQ_PAGE_DESCRIPTION =
-  "Find clear answers about gemstone & Rudraksha authenticity, care guidelines, regional pricing, ordering, and shipping at Japaika.";
+  "Find clear answers about gemstone & Rudraksha authenticity, care guidelines, regional pricing, ordering, and shipping at AstroUpaay.";
 
 export async function generateMetadata({
   params,

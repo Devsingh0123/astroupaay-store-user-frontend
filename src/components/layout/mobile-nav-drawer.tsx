@@ -321,12 +321,12 @@ export function MobileNavDrawer({
                   ) : null}
                 </Link>
                 <Link
-                  href={localizePath("/#japaika-standard", country)}
+                  href={localizePath("/#astroupaay-standard", country)}
                   onClick={onClose}
                   className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
                 >
                   <Gem aria-hidden="true" className="size-4 text-accent" />
-                  The Japaika Standard
+                  The AstroUpaay Standard
                 </Link>
               </div>
 

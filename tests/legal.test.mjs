@@ -28,12 +28,12 @@ describe("sanitizeSafeHref", () => {
       href: "#section-one",
       isExternalHttp: false,
     });
-    assert.deepEqual(sanitizeSafeHref("https://japaika.com/docs"), {
-      href: "https://japaika.com/docs",
+    assert.deepEqual(sanitizeSafeHref("https://astroupaay.com/docs"), {
+      href: "https://astroupaay.com/docs",
       isExternalHttp: true,
     });
-    assert.deepEqual(sanitizeSafeHref("mailto:support@japaika.com"), {
-      href: "mailto:support@japaika.com",
+    assert.deepEqual(sanitizeSafeHref("mailto:support@astroupaay.com"), {
+      href: "mailto:support@astroupaay.com",
       isExternalHttp: false,
     });
     assert.equal(sanitizeSafeHref("javascript:alert(1)"), null);
@@ -53,7 +53,7 @@ describe("sanitizeLegalHtml & prepareLegalHtml", () => {
       <svg onload="alert(1)"><circle /></svg>
       <a href="jav&#x09;ascript:alert(1)">Bad Link</a>
       <a href="https://example.com/policy">External Policy</a>
-      <a href="mailto:support@japaika.com">Support</a>
+      <a href="mailto:support@astroupaay.com">Support</a>
       <table><thead><tr><th colspan="2" onclick="x()">Header</th></tr></thead><tbody><tr><td>Cell</td><td rowspan="25">Wide</td></tr></tbody></table>
     `;
 
@@ -65,7 +65,7 @@ describe("sanitizeLegalHtml & prepareLegalHtml", () => {
       clean,
       /<a href="https:\/\/example\.com\/policy" target="_blank" rel="noopener noreferrer">External Policy<\/a>/
     );
-    assert.match(clean, /<a href="mailto:support@japaika\.com">Support<\/a>/);
+    assert.match(clean, /<a href="mailto:support@astroupaay\.com">Support<\/a>/);
     assert.match(clean, /<th colspan="2">Header<\/th>/);
     assert.match(clean, /<td>Wide<\/td>/);
   });

@@ -55,7 +55,7 @@ describe("prepareFaqAnswerHtml", () => {
       <h2>Subheading</h2>
       <p onclick="alert(1)">Orders dispatch via <strong>insured courier</strong>.</p>
       <script>alert("xss")</script>
-      <a href="https://japaika.com/track">Track</a>
+      <a href="https://astroupaay.com/track">Track</a>
       <a href="javascript:alert(1)">Bad</a>
     `;
 
@@ -66,7 +66,7 @@ describe("prepareFaqAnswerHtml", () => {
     assert.match(clean, /<p>Orders dispatch via <strong>insured courier<\/strong>\.<\/p>/);
     assert.match(
       clean,
-      /<a href="https:\/\/japaika\.com\/track" target="_blank" rel="noopener noreferrer">Track<\/a>/
+      /<a href="https:\/\/astroupaay\.com\/track" target="_blank" rel="noopener noreferrer">Track<\/a>/
     );
     assert.match(clean, /<a>Bad<\/a>/);
   });

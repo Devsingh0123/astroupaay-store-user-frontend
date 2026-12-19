@@ -6,7 +6,7 @@ import type {
   StoredWishlistEntry,
 } from "../types/wishlist";
 
-export const WISHLIST_STORAGE_KEY = "japaika_wishlist_v1";
+export const WISHLIST_STORAGE_KEY = "astroupaay_wishlist_v1";
 export const WISHLIST_STORAGE_VERSION = 1 as const;
 
 export function createEmptyWishlistStorage(): PersistedWishlistStorage {
@@ -74,7 +74,7 @@ function sanitizeMarketBucket(rawBucket: unknown): StoredWishlistEntry[] {
 }
 
 /**
- * Safely parses `localStorage["japaika_wishlist_v1"]`, dropping malformed entries,
+ * Safely parses `localStorage["astroupaay_wishlist_v1"]`, dropping malformed entries,
  * deduplicating by `productId` per market, and falling back cleanly on corruption.
  */
 export function parseStoredWishlist(

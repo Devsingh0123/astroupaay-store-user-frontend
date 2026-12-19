@@ -134,7 +134,7 @@ export async function CatalogListing({
                         productsResult.pagination.totalItems === 1
                           ? "piece found"
                           : "pieces found"
-                      } across active Japaika collections.`
+                      } across active AstroUpaay collections.`
                     : "Search by gemstone, Rudraksha, bracelet, category name, or product SKU."}
                 </p>
               </div>
@@ -146,7 +146,7 @@ export async function CatalogListing({
                 className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
               >
                 <label htmlFor="search-page-input" className="sr-only">
-                  Search Japaika catalog
+                  Search AstroUpaay catalog
                 </label>
                 <div className="relative flex-1">
                   <Search

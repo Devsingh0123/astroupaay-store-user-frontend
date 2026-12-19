@@ -12,25 +12,19 @@ export interface BrandLogoProps {
 
 const sizeMap = {
   sm: {
-    emblemClass: "size-8",
-    emblemPx: 32,
-    wordmarkClass: "h-6 w-[77px]",
-    wordmarkWidth: 77,
-    wordmarkHeight: 24,
+    logoClass: "h-9 w-[86px]",
+    width: 86,
+    height: 36,
   },
   md: {
-    emblemClass: "size-9 sm:size-10",
-    emblemPx: 40,
-    wordmarkClass: "h-6 w-[77px] sm:h-7 sm:w-[89px]",
-    wordmarkWidth: 89,
-    wordmarkHeight: 28,
+    logoClass: "h-9 w-[86px] sm:h-11 sm:w-[106px]",
+    width: 106,
+    height: 44,
   },
   lg: {
-    emblemClass: "size-11",
-    emblemPx: 44,
-    wordmarkClass: "h-8 w-[102px]",
-    wordmarkWidth: 102,
-    wordmarkHeight: 32,
+    logoClass: "h-12 w-[115px] sm:h-13 sm:w-[125px]",
+    width: 125,
+    height: 52,
   },
 } as const;
 
@@ -50,30 +44,21 @@ export function BrandLogo({
       href={href}
       aria-label={`${siteConfig.name} — Home`}
       className={cn(
-        "group inline-flex shrink-0 items-center gap-2 rounded-md py-0.5 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+        "group inline-flex shrink-0 items-center rounded-md py-0.5 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
         className
       )}
     >
       <Image
-        src={siteConfig.brandAssets.emblem}
+        src={siteConfig.brandAssets.logo}
         alt=""
         aria-hidden="true"
-        width={dimensions.emblemPx}
-        height={dimensions.emblemPx}
+        width={dimensions.width}
+        height={dimensions.height}
         {...imageLoadProps}
         className={cn(
-          dimensions.emblemClass,
+          dimensions.logoClass,
           "shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03]"
         )}
-      />
-      <Image
-        src={siteConfig.brandAssets.wordmark}
-        alt=""
-        aria-hidden="true"
-        width={dimensions.wordmarkWidth}
-        height={dimensions.wordmarkHeight}
-        {...imageLoadProps}
-        className={cn(dimensions.wordmarkClass, "shrink-0 object-contain")}
       />
     </Link>
   );

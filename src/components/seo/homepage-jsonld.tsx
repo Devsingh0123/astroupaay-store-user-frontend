@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/site";
 
 /**
  * Homepage-only Schema.org Organization + WebSite (SearchAction) JSON-LD.
- * Helps search engines understand the Japaika storefront brand identity and site search.
+ * Helps search engines understand the AstroUpaay storefront brand identity and site search.
  */
 export function HomepageJsonLd() {
   const organizationSchema = {

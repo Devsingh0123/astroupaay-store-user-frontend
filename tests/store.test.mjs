@@ -18,7 +18,7 @@ const {
 
 const SAMPLE_USER = {
   id: "user-1",
-  email: "ananya@japaika.com",
+  email: "ananya@astroupaay.com",
   fullName: "Ananya Sharma",
   phone: null,
   isEmailVerified: true,

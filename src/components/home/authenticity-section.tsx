@@ -43,7 +43,7 @@ export function AuthenticitySection({
 
   return (
     <section
-      id="japaika-standard"
+      id="astroupaay-standard"
       aria-labelledby="authenticity-heading"
       className="relative overflow-hidden bg-primary text-primary-foreground"
     >
@@ -67,7 +67,7 @@ export function AuthenticitySection({
           {/* Left Editorial Manifesto */}
           <div className="space-y-5 lg:col-span-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold/80">
-              THE JAPAIKA STANDARD
+              THE ASTROUPAAY STANDARD
             </p>
 
             <h2

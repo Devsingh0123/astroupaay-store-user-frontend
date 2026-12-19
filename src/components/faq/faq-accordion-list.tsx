@@ -21,7 +21,7 @@ export interface FaqAccordionListProps {
 }
 
 /**
- * Reusable accessible FAQ accordion built on Japaika's official shadcn/ui Accordion,
+ * Reusable accessible FAQ accordion built on AstroUpaay's official shadcn/ui Accordion,
  * applying Sacred Atelier typography and spacing cleanly without modifying the UI primitive.
  */
 export function FaqAccordionList({

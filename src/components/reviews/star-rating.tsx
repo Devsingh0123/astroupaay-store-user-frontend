@@ -26,7 +26,7 @@ export interface StarRatingDisplayProps {
 }
 
 /**
- * Displays a 5-star rating with fractional fill accuracy in Japaika Burnished Gold.
+ * Displays a 5-star rating with fractional fill accuracy in AstroUpaay Burnished Gold.
  */
 export function StarRatingDisplay({
   rating,

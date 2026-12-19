@@ -8,7 +8,7 @@ import { ThankYouClient } from "@/components/checkout/thank-you-client";
 
 export const metadata: Metadata = {
   title: "Thank You",
-  description: "Thank you for your order with Japaika.",
+  description: "Thank you for your order with AstroUpaay.",
   robots: { index: false, follow: false },
 };
 

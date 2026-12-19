@@ -3,7 +3,7 @@ export type MarketCurrency = "INR" | "USD";
 export type MarketSegment = "in" | "us";
 
 export const DEFAULT_COUNTRY: MarketCountry = "US";
-export const COUNTRY_COOKIE_NAME = "japaika_country";
+export const COUNTRY_COOKIE_NAME = "astroupaay_country";
 export const COUNTRY_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
 export interface MarketConfig {
@@ -148,7 +148,7 @@ export function getMarketPricingCopy(country: MarketCountry): MarketPricingCopy 
         "All prices are shown clearly in USD inclusive of applicable taxes, alongside live stock availability for every item.",
       standardManifestoPhrase: "transparent tax-inclusive USD pricing",
       catalogSubtitle:
-        "Explore Japaika's curated collection of gemstones, Rudraksha, bracelets, and sacred spiritual essentials—priced transparently in USD inclusive of applicable taxes.",
+        "Explore AstroUpaay's curated collection of gemstones, Rudraksha, bracelets, and sacred spiritual essentials—priced transparently in USD inclusive of applicable taxes.",
       marqueePricingItem: "Transparent USD Pricing",
     };
   }
@@ -161,7 +161,7 @@ export function getMarketPricingCopy(country: MarketCountry): MarketPricingCopy 
       "All prices are shown clearly in INR inclusive of GST, alongside live stock availability for every item.",
     standardManifestoPhrase: "transparent GST-inclusive pricing",
     catalogSubtitle:
-      "Explore Japaika's curated collection of gemstones, Rudraksha, bracelets, and sacred spiritual essentials—priced transparently inclusive of GST.",
+      "Explore AstroUpaay's curated collection of gemstones, Rudraksha, bracelets, and sacred spiritual essentials—priced transparently inclusive of GST.",
     marqueePricingItem: "Transparent GST Pricing",
   };
 }

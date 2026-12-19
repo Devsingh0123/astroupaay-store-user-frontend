@@ -49,7 +49,7 @@ export function CollectionMarquee({ items }: CollectionMarqueeProps) {
 
   return (
     <section
-      aria-label="Japaika collections and craft"
+      aria-label="AstroUpaay collections and craft"
       className="relative w-full overflow-hidden border-t border-white/10 bg-primary text-primary-foreground"
     >
       {/* Symmetrical Edge Fade Masks */}
@@ -65,7 +65,7 @@ export function CollectionMarquee({ items }: CollectionMarqueeProps) {
       {/* Seamless Right-to-Left Scrolling Track */}
       <div
         data-testid="collection-marquee-track"
-        className="animate-japaika-marquee flex w-max items-center py-3.5 sm:py-4 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-2 motion-reduce:px-6"
+        className="animate-astroupaay-marquee flex w-max items-center py-3.5 sm:py-4 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-2 motion-reduce:px-6"
       >
         <MarqueeTrack items={items} />
         <MarqueeTrack items={items} decorative />

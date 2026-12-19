@@ -249,7 +249,7 @@ export function AccountDashboard({
     <Container className="py-8 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-5xl space-y-8">
         {showWelcome ? (
-          <StatusBanner variant="success" title="Welcome to Japaika">
+          <StatusBanner variant="success" title="Welcome to AstroUpaay">
             Your email is verified and your customer account has been created.
           </StatusBanner>
         ) : null}

@@ -1,6 +1,6 @@
-# Japaika Storefront (`user-frontend/`)
+# AstroUpaay Store (`user-frontend/`)
 
-Customer-facing Next.js 16 storefront for the **Japaika E-commerce Platform**, presenting curated gemstones, Rudraksha, bracelets, Yantras, and traditional spiritual essentials.
+Customer-facing Next.js 16 storefront for the **AstroUpaay Store E-commerce Platform**, presenting curated gemstones, Rudraksha, bracelets, Yantras, and traditional spiritual essentials.
 
 ---
 

@@ -133,7 +133,7 @@ export function sanitizeSafeHref(
 }
 
 /**
- * Defense-in-depth strict HTML allowlist sanitizer aligned with Japaika's
+ * Defense-in-depth strict HTML allowlist sanitizer aligned with AstroUpaay's
  * rich-text CMS schema (Legal Pages and FAQs). Strips active tags, event handlers,
  * inline styles, comments, and unsafe URI schemes before rendering.
  */

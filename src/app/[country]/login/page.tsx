@@ -9,7 +9,7 @@ import { AuthFlow } from "@/components/auth/auth-flow";
 export const metadata: Metadata = {
   title: "Sign In",
   description:
-    "Sign in or automatically create your Japaika customer account with a passwordless 6-digit email verification code.",
+    "Sign in or automatically create your AstroUpaay customer account with a passwordless 6-digit email verification code.",
   robots: { index: false, follow: false },
 };
 

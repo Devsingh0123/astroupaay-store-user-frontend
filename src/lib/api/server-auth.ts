@@ -6,7 +6,7 @@ import { serverEnv } from "@/lib/env.server";
 import type { ApiErrorResponse, ApiSuccessResponse } from "@/types/api";
 import type { AuthSessionData, CustomerUser } from "@/types/auth";
 
-const ACCESS_COOKIE_NAME = "japaika_user_access";
+const ACCESS_COOKIE_NAME = "astroupaay_user_access";
 
 export interface ServerCustomerResult {
   user: CustomerUser | null;
