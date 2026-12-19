@@ -140,7 +140,7 @@ describe("buildCatalogHref & toProductsApiParams", () => {
 
     const apiParams = toProductsApiParams(state, 12);
     assert.deepEqual(apiParams, {
-      country: "US",
+      country: "IN",
       page: 3,
       limit: 12,
       q: undefined,
@@ -155,7 +155,7 @@ describe("buildCatalogHref & toProductsApiParams", () => {
       sort: "featured",
     });
 
-    assert.equal(toProductsApiParams(state, 12, "IN").country, "IN");
+    assert.equal(toProductsApiParams(state, 12, "US").country, "US");
 
     const bestSellerState = parseCatalogSearchParams({
       bestSeller: "true",
@@ -207,10 +207,17 @@ describe("getActiveFilterChips & hasNonPaginationFilters", () => {
       "/in/products?q=Pukhraj&category=yellow-sapphire&maxPrice=1000"
     );
 
+    const defaultChips = getActiveFilterChips(
+      parseCatalogSearchParams({ minPrice: "25", maxPrice: "75" }),
+      sampleCategories,
+      { basePath: "/in/products" }
+    );
+    assert.equal(defaultChips[0]?.label, "₹25 – ₹75");
+
     const usChips = getActiveFilterChips(
       parseCatalogSearchParams({ minPrice: "25", maxPrice: "75" }),
       sampleCategories,
-      { basePath: "/us/products" }
+      { basePath: "/us/products", country: "US" }
     );
     assert.equal(usChips[0]?.label, "$25 – $75");
   });

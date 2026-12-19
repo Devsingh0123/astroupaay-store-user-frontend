@@ -2,7 +2,7 @@ export type MarketCountry = "IN" | "US";
 export type MarketCurrency = "INR" | "USD";
 export type MarketSegment = "in" | "us";
 
-export const DEFAULT_COUNTRY: MarketCountry = "US";
+export const DEFAULT_COUNTRY: MarketCountry = "IN";
 export const COUNTRY_COOKIE_NAME = "astroupaay_country";
 export const COUNTRY_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
@@ -40,7 +40,7 @@ export const MARKETS: Record<MarketCountry, MarketConfig> = {
   },
 };
 
-export const MARKET_LIST: readonly MarketConfig[] = [MARKETS.US, MARKETS.IN];
+export const MARKET_LIST: readonly MarketConfig[] = [MARKETS.IN, MARKETS.US];
 
 /**
  * Strictly parses a URL path segment (`"in"` | `"us"`).
@@ -60,7 +60,7 @@ export function parseCountryParam(
 }
 
 /**
- * Resolves a preference value (e.g., cookie) to a supported country, defaulting to United States (`US`).
+ * Resolves a preference value (e.g., cookie) to a supported country, defaulting to India (`IN`).
  */
 export function resolveMarketCountry(
   raw: string | null | undefined

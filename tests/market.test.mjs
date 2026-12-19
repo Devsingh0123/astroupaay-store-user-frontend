@@ -11,7 +11,7 @@ import {
 } from "../src/lib/market.ts";
 
 describe("market URL and preference helpers", () => {
-  it("parses valid country segments strictly and defaults preferences to United States", () => {
+  it("parses valid country segments strictly and defaults preferences to India", () => {
     assert.equal(parseCountryParam("in"), "IN");
     assert.equal(parseCountryParam("US"), "US");
     assert.equal(parseCountryParam("fr"), null);
@@ -20,8 +20,8 @@ describe("market URL and preference helpers", () => {
 
     assert.equal(resolveMarketCountry("us"), "US");
     assert.equal(resolveMarketCountry("IN"), "IN");
-    assert.equal(resolveMarketCountry("unknown"), "US");
-    assert.equal(resolveMarketCountry(undefined), "US");
+    assert.equal(resolveMarketCountry("unknown"), "IN");
+    assert.equal(resolveMarketCountry(undefined), "IN");
 
     assert.equal(getCurrencyForCountry("IN"), "INR");
     assert.equal(getCurrencyForCountry("US"), "USD");

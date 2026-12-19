@@ -104,8 +104,8 @@ describe("buildMarqueeItems", () => {
     const items = buildMarqueeItems();
     assert.equal(items.length, 8);
     assert.equal(items[0], "AstroUpaay Atelier");
-    assert.ok(items.includes("Transparent USD Pricing"));
-    assert.ok(buildMarqueeItems([], "IN").includes("Transparent GST Pricing"));
+    assert.ok(items.includes("Transparent GST Pricing"));
+    assert.ok(buildMarqueeItems([], "US").includes("Transparent USD Pricing"));
     for (const item of items) {
       assert.equal(/certif|authent|lab|insur/i.test(item), false);
     }

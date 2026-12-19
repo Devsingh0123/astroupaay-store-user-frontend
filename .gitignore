@@ -39,6 +39,7 @@ yarn-error.log*
 !README.md
 docs/
 .agents/
+.github/
 skills-lock.json
 
 # vercel
