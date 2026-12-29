@@ -69,7 +69,7 @@ function CategoryGalleryCard({
       {/* Clean Bottom Vignette Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#121822]/78 via-[#121822]/22 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#12100d]/78 via-[#12100d]/22 to-transparent"
       />
 
       {/* Crisp Ivory Serif Title & Circular Arrow Action */}

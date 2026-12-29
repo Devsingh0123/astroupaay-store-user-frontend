@@ -34,7 +34,7 @@ function MarqueeTrack({
           </span>
           <span
             aria-hidden="true"
-            className="size-1.5 shrink-0 rotate-45 bg-gold/85"
+            className="size-1.5 shrink-0 rounded-full bg-gold/90"
           />
         </li>
       ))}

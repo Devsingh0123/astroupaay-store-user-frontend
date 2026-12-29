@@ -19,7 +19,7 @@ export function AnnouncementBar({
       <Container className="flex min-h-9 items-center justify-center gap-2.5 py-1.5 text-center text-xs font-medium tracking-wide sm:text-[13px]">
         <span
           aria-hidden="true"
-          className="size-1.5 shrink-0 rotate-45 bg-gold"
+          className="size-1.5 shrink-0 rounded-full bg-gold"
         />
         <span>{announcement}</span>
       </Container>

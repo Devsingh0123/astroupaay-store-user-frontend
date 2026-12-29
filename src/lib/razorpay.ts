@@ -198,7 +198,7 @@ export async function openRazorpayCheckout(params: {
         orderNumber,
       },
       theme: {
-        color: "#1A2332",
+        color: "#161411",
       },
       handler: (response) => {
         settle({ status: "paid", response });

@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { publicEnv } from "@/lib/env";
 import { siteConfig } from "@/lib/site";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
-const manrope = Manrope({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 
-const playfairDisplay = Playfair_Display({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair-display",
+  style: ["normal"],
+  variable: "--font-cormorant-garamond",
   display: "swap",
 });
 
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fcfbf8",
+  themeColor: "#fcfbf7",
   width: "device-width",
   initialScale: 1,
 };
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${playfairDisplay.variable} h-full`}
+      className={`${plusJakartaSans.variable} ${cormorantGaramond.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <AppProviders>

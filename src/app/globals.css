@@ -4,8 +4,8 @@
 
 @theme inline {
   /* Typography */
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant-garamond), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Core Surfaces & Ink */
@@ -56,41 +56,41 @@
   --radius-2xl: calc(var(--radius) * 2);
 }
 
-/* AstroUpaay Light Theme — "Sacred Atelier" */
+/* AstroUpaay Light Theme — "Surya & Obsidian" */
 :root {
   color-scheme: light;
 
   /* Surfaces */
-  --background: #fcfbf8;
-  --foreground: #161b22;
+  --background: #fcfbf7;
+  --foreground: #161411;
   --card: #ffffff;
-  --card-foreground: #161b22;
+  --card-foreground: #161411;
   --popover: #ffffff;
-  --popover-foreground: #161b22;
-  --surface-subtle: #f4f2ec;
-  --surface-warm: #efece4;
+  --popover-foreground: #161411;
+  --surface-subtle: #f5f2ea;
+  --surface-warm: #efeadd;
 
-  /* Primary: Neelam Ink (Deep Sapphire Indigo) */
-  --primary: #1a2332;
-  --primary-foreground: #fcfbf8;
+  /* Primary: Obsidian Ink (harmonizes with AstroUpaay logo) */
+  --primary: #161411;
+  --primary-foreground: #fcfbf7;
 
   /* Secondary: Quiet Warm Sandstone */
-  --secondary: #f4f2ec;
-  --secondary-foreground: #1a2332;
+  --secondary: #f5f2ea;
+  --secondary-foreground: #161411;
 
-  /* Signature Accent: Burnished Ochre Gold (5.3:1 on white) */
-  --accent: #9a5b13;
+  /* Signature Accent: Deep Surya Amber (5.68:1 on white) */
+  --accent: #8f5c00;
   --accent-foreground: #ffffff;
-  --accent-soft: #f8f0e3;
-  --accent-soft-foreground: #6e3f09;
+  --accent-soft: #fdf6e2;
+  --accent-soft-foreground: #5c3a00;
 
-  /* High-Contrast Warm Gold for Dark Neelam-Ink Surfaces */
-  --gold: #e5b87b;
-  --gold-hover: #ecc690;
+  /* Radiant Surya Gold for Dark Obsidian Surfaces (10.87:1 on #161411) */
+  --gold: #f4c024;
+  --gold-hover: #ffd036;
 
   /* Muted */
-  --muted: #efede6;
-  --muted-foreground: #525b66;
+  --muted: #efebe0;
+  --muted-foreground: #59554d;
 
   /* Semantic Status */
   --success: #1f5e4b;
@@ -106,10 +106,10 @@
   --destructive-soft: #fef2f2;
 
   /* Structure & Focus */
-  --border: #e7e3da;
-  --input: #dcd6ca;
-  --ring: #9a5b13;
-  --radius: 0.5rem;
+  --border: #e8e2d3;
+  --input: #dcd4c2;
+  --ring: #8f5c00;
+  --radius: 0.375rem;
   --site-header-height: 4.625rem;
 }
 
@@ -197,6 +197,7 @@
 @layer utilities {
   .font-editorial {
     font-family: var(--font-serif);
+    font-style: normal;
     font-weight: 500;
     letter-spacing: -0.015em;
   }
