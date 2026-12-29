@@ -149,7 +149,7 @@ export function getMarketPricingCopy(country: MarketCountry): MarketPricingCopy 
       standardManifestoPhrase: "transparent tax-inclusive USD pricing",
       catalogSubtitle:
         "Explore AstroUpaay's curated collection of gemstones, Rudraksha, bracelets, and sacred spiritual essentials—priced transparently in USD inclusive of applicable taxes.",
-      marqueePricingItem: "Transparent USD Pricing",
+      marqueePricingItem: "Tax-Inclusive USD Prices",
     };
   }
 
@@ -162,6 +162,6 @@ export function getMarketPricingCopy(country: MarketCountry): MarketPricingCopy 
     standardManifestoPhrase: "transparent GST-inclusive pricing",
     catalogSubtitle:
       "Explore AstroUpaay's curated collection of gemstones, Rudraksha, bracelets, and sacred spiritual essentials—priced transparently inclusive of GST.",
-    marqueePricingItem: "Transparent GST Pricing",
+    marqueePricingItem: "GST-Inclusive INR Prices",
   };
 }

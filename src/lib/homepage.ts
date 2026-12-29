@@ -135,13 +135,13 @@ export function isNextOptimizedImageUrl(
 }
 
 const BASE_MARQUEE_MESSAGES = [
-  "AstroUpaay Atelier",
-  "Curated Gemstones",
-  "Rudraksha & Malas",
-  "Sacred Bracelets",
-  "Traditional Yantras",
-  "Spiritual Essentials",
-  "Ritual Craft & Heritage",
+  "AstroUpaay Store",
+  "Vedic Gemstones",
+  "Natural Rudraksha",
+  "Energy Bracelets",
+  "Vastu & Yantras",
+  "Daily Puja Needs",
+  "Timeless Vedic Wisdom",
 ] as const;
 
 /**

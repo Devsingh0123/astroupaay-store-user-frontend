@@ -103,9 +103,9 @@ describe("buildMarqueeItems", () => {
   it("returns the curated factual AstroUpaay marquee items without unverified claims", () => {
     const items = buildMarqueeItems();
     assert.equal(items.length, 8);
-    assert.equal(items[0], "AstroUpaay Atelier");
-    assert.ok(items.includes("Transparent GST Pricing"));
-    assert.ok(buildMarqueeItems([], "US").includes("Transparent USD Pricing"));
+    assert.equal(items[0], "AstroUpaay Store");
+    assert.ok(items.includes("GST-Inclusive INR Prices"));
+    assert.ok(buildMarqueeItems([], "US").includes("Tax-Inclusive USD Prices"));
     for (const item of items) {
       assert.equal(/certif|authent|lab|insur/i.test(item), false);
     }

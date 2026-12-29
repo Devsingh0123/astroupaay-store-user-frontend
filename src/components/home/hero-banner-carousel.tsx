@@ -23,7 +23,7 @@ export interface HeroBannerCarouselProps {
 const AUTOPLAY_INTERVAL_MS = 4000;
 const SWIPE_THRESHOLD_PX = 48;
 const HERO_CTA_CLASS =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-gold px-7 text-sm font-semibold text-primary transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-gold px-6 text-sm font-semibold text-primary transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50";
 
 function HeroCtaLink({ cta, label }: { cta: SafeCtaHref; label: string }) {
   if (cta.isExternal) {
@@ -160,7 +160,7 @@ export function HeroBannerCarousel({
       </div>
 
       {/* Full-Bleed Art-Directed Banner Media (mounts active + adjacent slides only) */}
-      <div className="relative min-h-[500px] sm:min-h-[540px] lg:min-h-[600px]">
+      <div className="relative min-h-[380px] sm:min-h-[420px] lg:min-h-[460px]">
         {banners.map((banner, index) => {
           const isActive = index === safeIndex;
           const isMounted =
@@ -192,7 +192,7 @@ export function HeroBannerCarousel({
                 mobileImageUrl={banner.mobileImageUrl}
                 alt={bannerAlt}
                 desktopWidth={1920}
-                desktopHeight={840}
+                desktopHeight={640}
                 mobileWidth={800}
                 mobileHeight={1000}
                 sizes="100vw"
@@ -211,22 +211,22 @@ export function HeroBannerCarousel({
         {/* Foreground Content */}
         <Container
           className={cn(
-            "relative z-10 flex min-h-[500px] flex-col justify-end pt-12 sm:min-h-[540px] sm:pt-16 lg:min-h-[600px] lg:justify-center lg:py-20",
-            hasMultiple ? "pb-16 sm:pb-18" : "pb-10 sm:pb-14"
+            "relative z-10 flex min-h-[380px] flex-col justify-end pt-10 sm:min-h-[420px] sm:pt-12 lg:min-h-[460px] lg:justify-center lg:py-14",
+            hasMultiple ? "pb-14 sm:pb-16" : "pb-9 sm:pb-11"
           )}
         >
-          <div className="max-w-2xl space-y-5">
+          <div className="max-w-2xl space-y-4">
             {currentBanner.badgeText ? (
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-primary/75 px-3.5 py-1.5 text-xs font-medium text-gold backdrop-blur-xs">
                 <span
                   aria-hidden="true"
-                  className="size-1.5 shrink-0 rotate-45 bg-gold"
+                  className="size-1.5 shrink-0 rounded-full bg-gold"
                 />
                 <span>{currentBanner.badgeText}</span>
               </div>
             ) : null}
 
-            <h1 className="font-editorial line-clamp-3 text-4xl leading-[1.06] text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)] sm:text-5xl lg:text-[4rem]">
+            <h1 className="font-editorial line-clamp-3 text-3xl leading-[1.06] text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)] sm:text-4xl lg:text-[3.25rem]">
               {currentBanner.title}
             </h1>
 
