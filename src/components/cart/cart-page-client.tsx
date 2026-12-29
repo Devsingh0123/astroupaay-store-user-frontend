@@ -228,8 +228,8 @@ export function CartPageClient({ country }: CartPageClientProps) {
               title="Unable to verify live pricing and availability"
             >
               <p>
-                We could not reach the catalog service to refresh live stock and
-                prices. Your cart references remain saved locally.
+                We couldn&apos;t refresh live stock and prices right now. Your
+                cart references remain saved locally.
               </p>
               <Button
                 type="button"

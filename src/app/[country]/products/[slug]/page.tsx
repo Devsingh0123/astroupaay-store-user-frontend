@@ -130,7 +130,7 @@ export default async function ProductDetailPage({
             href={localizePath("/products", country)}
             className="font-semibold underline"
           >
-            browse the catalog
+            browse all products
           </Link>
           .
         </StatusBanner>

@@ -431,7 +431,7 @@ export function HeaderClient({
                 variant="ghost"
                 size="icon-touch"
                 onClick={handleToggleSearch}
-                aria-label={searchOpen ? "Close search" : "Search catalog"}
+                aria-label={searchOpen ? "Close search" : "Search products"}
                 aria-expanded={searchOpen}
                 aria-controls="header-search-panel"
               >

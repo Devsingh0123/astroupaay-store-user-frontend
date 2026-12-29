@@ -107,7 +107,7 @@ export function getComingSoonFeature(
     return {
       id: matchedSocial.id,
       title: `AstroUpaay on ${matchedSocial.name}`,
-      description: `Our official ${matchedSocial.name} community is launching soon. Explore our curated storefront or connect with us anytime.`,
+      description: `Our official ${matchedSocial.name} community is launching soon. Explore our store or reach out anytime.`,
       iconSrc: matchedSocial.iconSrc,
     };
   }
@@ -117,7 +117,7 @@ export function getComingSoonFeature(
       id: "whatsapp",
       title: "WhatsApp Support",
       description:
-        "Direct WhatsApp concierge support is launching soon. Until then, explore our curated storefront or write to our team anytime.",
+        "Direct WhatsApp support is launching soon. Until then, browse our store or email our team anytime.",
       iconSrc: siteConfig.brandAssets.whatsappIcon,
     };
   }

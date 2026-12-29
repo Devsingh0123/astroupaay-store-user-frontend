@@ -1128,7 +1128,7 @@ export function OrderDetailClient({
                       {reviewTarget.productName} ·{" "}
                       {reviewTarget.existingReview
                         ? "Updates return your review to Pending Review for re-moderation."
-                        : "Verified buyer reviews are moderated before appearing publicly."}
+                        : "Reviews are published after a quick check by our team."}
                     </DialogDescription>
                   </div>
                 </div>

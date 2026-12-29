@@ -645,8 +645,8 @@ export function ProductReviewsSection({
                       Customer Stories Across Our Collection
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      Real reviews from verified customers across other pieces
-                      in our collection.
+                      Real reviews from verified customers across other products
+                      in our store.
                     </p>
                   </div>
 

@@ -22,7 +22,7 @@ export function HeroSkeleton() {
   return (
     <section
       aria-busy="true"
-      aria-label="Loading storefront hero"
+      aria-label="Loading featured banner"
       className="relative overflow-hidden bg-primary text-primary-foreground"
     >
       <Container className="flex min-h-[380px] flex-col justify-end pt-10 pb-12 sm:min-h-[420px] sm:pt-12 sm:pb-14 lg:min-h-[460px] lg:justify-center lg:py-14">

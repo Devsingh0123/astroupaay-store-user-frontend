@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   return {
     title: "Saved Wishlist",
-    description: "Review gemstones, Rudraksha, and spiritual pieces saved in your AstroUpaay wishlist.",
+    description: "Review gemstones, Rudraksha, and spiritual items saved in your AstroUpaay wishlist.",
     alternates: {
       canonical: localizePath("/wishlist", country),
     },

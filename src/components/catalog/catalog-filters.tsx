@@ -240,7 +240,7 @@ function FilterSections({
           htmlFor={`${idPrefix}-featured`}
           className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg px-2 text-sm text-foreground/90 transition-colors hover:bg-secondary/60"
         >
-          <span>Featured Pieces</span>
+          <span>Featured Products</span>
           <input
             id={`${idPrefix}-featured`}
             type="checkbox"

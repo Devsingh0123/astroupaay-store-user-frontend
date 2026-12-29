@@ -65,7 +65,7 @@ export async function RelatedProductsSection({
             id="related-pieces-heading"
             className="font-editorial text-2xl leading-[1.1] text-foreground sm:text-3xl"
           >
-            Explore More Pieces
+            Explore More Products
           </h2>
 
           <Link
@@ -76,7 +76,7 @@ export async function RelatedProductsSection({
             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 transition-colors hover:text-accent hover:underline sm:min-h-0"
           >
             <span>
-              {isSameCategoryOnly ? `All ${categoryName}` : "View Full Catalog"}
+              {isSameCategoryOnly ? `All ${categoryName}` : "View All Products"}
             </span>
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>

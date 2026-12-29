@@ -35,7 +35,7 @@ export async function generateMetadata({
   const { items } = await getStorefrontLegalPages();
   const canonical = localizePath("/legal", country);
   const description =
-    "Read AstroUpaay's published legal policies, terms, privacy commitments, and customer care disclosures.";
+    "Read AstroUpaay's published legal policies, terms, privacy commitments, and shipping/return details.";
 
   return {
     title: "Legal & Corporate Policies",
@@ -93,8 +93,7 @@ export default async function LegalDirectoryPage({
               Legal &amp; Corporate Policies
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Explore AstroUpaay&apos;s published policies and customer governance
-              standards.
+              Read AstroUpaay&apos;s policies, terms, and customer guidelines.
             </p>
           </header>
 
@@ -120,7 +119,7 @@ export default async function LegalDirectoryPage({
               <EmptyState
                 icon={<Scale aria-hidden="true" className="size-6" />}
                 title="No published legal pages yet"
-                description="Published policies and disclosures will appear here automatically once available."
+                description="Our policies will appear here once published."
                 action={
                   <Link
                     href={localizePath("/products", country)}

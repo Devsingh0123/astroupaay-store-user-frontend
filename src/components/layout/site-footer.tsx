@@ -317,7 +317,7 @@ export function FooterSkeleton() {
   return (
     <footer
       aria-busy="true"
-      aria-label="Loading storefront footer"
+      aria-label="Loading footer"
       className="bg-[#f7f5ef]"
     >
       <Container className="py-12 lg:py-16">

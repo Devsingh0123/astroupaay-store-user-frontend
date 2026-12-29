@@ -142,7 +142,7 @@ export function normalizeAxiosError(error: unknown): ApiClientError {
     return new ApiClientError({
       status: 0,
       code: "NETWORK_ERROR",
-      message: "Unable to reach the store service. Please check your connection.",
+      message: "Unable to connect right now. Please check your connection.",
       isNetworkError: true,
     });
   }

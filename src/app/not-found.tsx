@@ -15,7 +15,7 @@ export default function NotFound() {
             href="/"
             className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
           >
-            Return to Storefront
+            Back to Home
           </Link>
         }
       />

@@ -55,9 +55,9 @@ export function CatalogToolbar({
 
   const summaryText =
     pagination.totalItems === 0 || visibleCount === 0
-      ? "No pieces match the current selection"
+      ? "No products match the current selection"
       : `Showing ${startItem}–${endItem} of ${pagination.totalItems} ${
-          pagination.totalItems === 1 ? "piece" : "pieces"
+          pagination.totalItems === 1 ? "product" : "products"
         }`;
 
   const handleSortChange = (nextSort: ProductSortOption) => {

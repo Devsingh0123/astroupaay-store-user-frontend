@@ -169,7 +169,7 @@ export function parseAuthError(error: unknown): ParsedAuthError {
   const fallbackMessage =
     typeof err.message === "string" && err.message.trim()
       ? err.message.trim()
-      : "Unable to complete authentication request.";
+      : "Couldn't complete sign-in right now.";
   const details = err.details;
 
   if (code === "VALIDATION_ERROR") {

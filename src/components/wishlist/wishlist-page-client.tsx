@@ -169,7 +169,7 @@ export function WishlistPageClient({ country }: WishlistPageClientProps) {
               Saved Wishlist
             </h1>
             <p className="text-sm text-muted-foreground">
-              {entries.length} {entries.length === 1 ? "piece" : "pieces"} saved
+              {entries.length} {entries.length === 1 ? "item" : "items"} saved
               in this browser for{" "}
               {country === "IN" ? "India (INR)" : "United States (USD)"}.
             </p>
@@ -225,7 +225,7 @@ export function WishlistPageClient({ country }: WishlistPageClientProps) {
             title="Unable to verify live pricing and availability"
           >
             <p>
-              We could not reach the catalog service right now. Your saved
+              We couldn&apos;t load your saved items right now. Your saved
               wishlist remains intact in this browser.
             </p>
             <Button

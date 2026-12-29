@@ -309,7 +309,7 @@ export function parseCheckoutError(
       return {
         code,
         message:
-          "Unable to reach the checkout service. Please check your connection and try again.",
+          "Unable to connect to checkout right now. Please check your connection and try again.",
         requiresCartRefresh: false,
         isAuthError: false,
         isSuspended: false,

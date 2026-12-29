@@ -117,7 +117,7 @@ export function HeroBannerCarousel({
   return (
     <section
       aria-roledescription={hasMultiple ? "carousel" : undefined}
-      aria-label="Storefront highlights"
+      aria-label="Featured highlights"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setIsFocused(true)}

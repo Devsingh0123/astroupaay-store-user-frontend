@@ -214,7 +214,7 @@ export function validateReviewForm(input: ReviewFormDraft): {
 export function parseReviewError(error: unknown): string {
   if (isApiClientError(error)) {
     if (error.isNetworkError) {
-      return "Unable to reach the reviews service. Please check your connection and try again.";
+      return "Unable to load reviews right now. Please check your connection and try again.";
     }
 
     if (error.status === 401) {

@@ -109,7 +109,7 @@ export default async function LegalDetailPage({ params }: LegalPageRouteProps) {
             href={localizePath("/products", country)}
             className="font-semibold underline"
           >
-            continue browsing the storefront
+            continue shopping
           </Link>
           .
         </StatusBanner>

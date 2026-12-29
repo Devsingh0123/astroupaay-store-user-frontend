@@ -184,7 +184,7 @@ export function AccountDashboard({
       setActionError(
         isApiClientError(error)
           ? error.message
-          : "Unable to revoke other sessions right now. Please try again."
+          : "Couldn't sign out other devices right now. Please try again."
       );
       return false;
     }
@@ -212,7 +212,7 @@ export function AccountDashboard({
                 href={localizePath("/", country)}
                 className="font-semibold underline underline-offset-4"
               >
-                return to storefront
+                return to home
               </Link>
               .
             </p>

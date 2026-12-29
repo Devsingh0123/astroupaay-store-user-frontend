@@ -132,8 +132,8 @@ export async function CatalogListing({
                   {state.q
                     ? `${productsResult.pagination.totalItems} ${
                         productsResult.pagination.totalItems === 1
-                          ? "piece found"
-                          : "pieces found"
+                          ? "item found"
+                          : "items found"
                       } across active AstroUpaay collections.`
                     : "Search by gemstone, Rudraksha, bracelet, category name, or product SKU."}
                 </p>
@@ -146,7 +146,7 @@ export async function CatalogListing({
                 className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
               >
                 <label htmlFor="search-page-input" className="sr-only">
-                  Search AstroUpaay catalog
+                  Search AstroUpaay Store
                 </label>
                 <div className="relative flex-1">
                   <Search
@@ -340,10 +340,10 @@ export async function CatalogListing({
               {productsResult.isUnavailable ? (
                 <StatusBanner
                   variant="warning"
-                  title="Catalog is temporarily unavailable"
+                  title="Products are temporarily unavailable"
                 >
-                  We could not reach the store catalog service right now. Please
-                  refresh in a moment.
+                  We couldn&apos;t load products right now. Please refresh in a
+                  moment.
                 </StatusBanner>
               ) : productsResult.items.length === 0 ? (
                 <EmptyState
@@ -358,8 +358,8 @@ export async function CatalogListing({
                   }
                   title={
                     state.q || activeFilterCount > 0
-                      ? "No matching pieces found"
-                      : "No pieces published in this collection yet"
+                      ? "No matching products found"
+                      : "No products added to this collection yet"
                   }
                   description={
                     state.q
@@ -367,7 +367,7 @@ export async function CatalogListing({
                           activeFilterCount > 0 ? " with the active filters" : ""
                         }. Try a broader keyword or explore our collections below.`
                       : activeFilterCount > 0
-                        ? "Try loosening your price range, availability, or category filters to view more pieces."
+                        ? "Try loosening your price range, availability, or category filters to view more products."
                         : "Published products for this collection will appear here automatically."
                   }
                   action={

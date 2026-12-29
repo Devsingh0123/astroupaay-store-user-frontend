@@ -573,7 +573,7 @@ export function AuthFlow({
                       Curated Wishlist
                     </p>
                     <p className="mt-0.5 text-xs leading-relaxed text-primary-foreground/72">
-                      Save favorite gemstones and sacred pieces to revisit
+                      Save favorite gemstones and sacred items to revisit
                       anytime.
                     </p>
                   </div>

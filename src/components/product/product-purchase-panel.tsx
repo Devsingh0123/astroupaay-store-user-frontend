@@ -656,7 +656,7 @@ export function ProductPurchasePanel({
                 className="size-4 shrink-0 text-accent"
               />
               <span className="truncate">
-                {product.certificate?.label?.trim() || "Atelier Curated"}
+                {product.certificate?.label?.trim() || "Carefully Selected"}
               </span>
             </div>
             <div className="flex items-center gap-2">

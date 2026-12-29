@@ -145,7 +145,7 @@ export async function CategoryShowcase({
               variant="warning"
               title="Collections are temporarily unavailable"
             >
-              We could not reach the storefront catalog right now. You can still{" "}
+              We couldn&apos;t load collections right now. You can still{" "}
               <Link
                 href={localizePath("/products", country)}
                 className="font-semibold underline"
@@ -160,7 +160,7 @@ export async function CategoryShowcase({
             <EmptyState
               icon={<Compass className="size-6" />}
               title="Collections are being curated"
-              description="Active storefront categories from our catalog will appear here automatically as they are published."
+              description="Our categories will appear here as soon as they're added."
               action={
                 <Link
                   href={localizePath("/products", country)}

@@ -38,7 +38,7 @@ export function AuthenticitySection({
 
   const conciergeHref =
     siteConfig.whatsappHref ??
-    `mailto:${siteConfig.supportEmail}?subject=${encodeURIComponent("Atelier Guidance Request")}`;
+    `mailto:${siteConfig.supportEmail}?subject=${encodeURIComponent("Product Guidance Request")}`;
   const isWhatsappExternal = Boolean(siteConfig.whatsappHref);
 
   return (
@@ -98,7 +98,7 @@ export function AuthenticitySection({
                 rel={isWhatsappExternal ? "noopener noreferrer" : undefined}
                 className="text-[13px] font-medium text-primary-foreground/80 underline-offset-4 transition-colors hover:text-gold hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50"
               >
-                Contact Atelier
+                Contact Us
               </a>
             </div>
           </div>

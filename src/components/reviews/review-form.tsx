@@ -187,7 +187,7 @@ export function ReviewForm({
           <p className="text-xs leading-relaxed text-muted-foreground">
             {mode === "edit"
               ? "Saving changes will return your review to Pending Review status until re-approved by our team."
-              : "Your verified-buyer review is moderated before appearing publicly on the storefront."}
+              : "Your review will be published once approved by our team."}
           </p>
         </div>
       ) : null}
