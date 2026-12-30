@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  FileCheck2,
   Gem,
   ShoppingBag,
   X,
@@ -119,13 +118,7 @@ export function WishlistItemCard({
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-4">
-        {item.categoryName ? (
-          <p className="truncate text-xs text-muted-foreground">
-            {item.categoryName}
-          </p>
-        ) : null}
-
-        <h2 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-foreground sm:text-base">
+        <h2 className="line-clamp-2 text-sm font-semibold leading-snug text-foreground sm:text-base">
           <Link
             href={productHref}
             className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:underline"
@@ -138,20 +131,9 @@ export function WishlistItemCard({
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             {variantLabel}
           </p>
-        ) : isSelectVariant ? (
-          <p className="mt-1 text-xs text-muted-foreground">
-            Multiple options available
-          </p>
         ) : null}
 
-        {item.hasCertificate && !isUnavailable ? (
-          <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-primary">
-            <FileCheck2 aria-hidden="true" className="size-3.5 text-accent" />
-            <span>With Certificate</span>
-          </p>
-        ) : null}
-
-        {/* Pricing & Stock */}
+        {/* Pricing */}
         <div className="mt-auto pt-4">
           {!isUnavailable ? (
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
@@ -173,23 +155,6 @@ export function WishlistItemCard({
             </p>
           )}
 
-          {isAvailable ? (
-            <p
-              className={cn(
-                "mt-1 text-[11px] font-medium",
-                item.isLowStock ? "text-warning" : "text-success"
-              )}
-            >
-              {item.isLowStock
-                ? `Only ${item.stockQuantity} left in stock`
-                : "In Stock"}
-            </p>
-          ) : isOutOfStock ? (
-            <p className="mt-1 text-[11px] font-medium text-muted-foreground">
-              Currently out of stock
-            </p>
-          ) : null}
-
           {/* Primary Conversion CTA */}
           <div className="mt-3.5">
             {isAvailable ? (
@@ -198,7 +163,7 @@ export function WishlistItemCard({
                 variant={isMaxInCart ? "outline" : "default"}
                 size="default"
                 onClick={() => onAddToCart(item)}
-                className="min-h-11 w-full gap-2 text-xs font-semibold"
+                className="min-h-11 w-full gap-2 text-[13px] font-medium sm:text-sm"
               >
                 <ShoppingBag aria-hidden="true" className="size-4" />
                 <span>
@@ -214,7 +179,7 @@ export function WishlistItemCard({
                 href={productHref}
                 className={cn(
                   buttonVariants({ variant: "default", size: "default" }),
-                  "min-h-11 w-full gap-1.5 text-xs font-semibold"
+                  "min-h-11 w-full gap-1.5 text-[13px] font-medium sm:text-sm"
                 )}
               >
                 <span>Select Option</span>
@@ -226,7 +191,7 @@ export function WishlistItemCard({
                 variant="outline"
                 size="default"
                 disabled
-                className="min-h-11 w-full text-xs font-semibold"
+                className="min-h-11 w-full text-[13px] font-medium sm:text-sm"
               >
                 {isUnavailable ? "Unavailable" : "Out of Stock"}
               </Button>
