@@ -70,11 +70,11 @@ function PromoBannerCard({
 
   const mediaAspectClass = single
     ? cn(
-        hasMobileArtwork ? "aspect-square" : "aspect-[8/3]",
+        hasMobileArtwork ? "aspect-[4/5]" : "aspect-[8/3]",
         "md:aspect-[8/3] xl:col-span-8 xl:aspect-[8/3]"
       )
     : cn(
-        hasMobileArtwork ? "aspect-square" : "aspect-[8/3]",
+        hasMobileArtwork ? "aspect-[4/5]" : "aspect-[8/3]",
         "md:aspect-[8/3]"
       );
 
@@ -104,8 +104,8 @@ function PromoBannerCard({
             alt={bannerAlt}
             desktopWidth={1600}
             desktopHeight={600}
-            mobileWidth={900}
-            mobileHeight={900}
+            mobileWidth={800}
+            mobileHeight={1000}
             sizes={
               single
                 ? "(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) calc(100vw - 4rem), 64vw"

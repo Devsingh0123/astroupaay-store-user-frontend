@@ -12,7 +12,6 @@ import {
   type MarketCountry,
 } from "@/lib/market";
 import type { BannerItem } from "@/types/banner";
-import { Container } from "@/components/ui/container";
 import { ResponsiveBannerImage } from "@/components/ui/responsive-banner-image";
 
 export interface HeroBannerCarouselProps {
@@ -153,15 +152,15 @@ export function HeroBannerCarousel({
           goToSlide(deltaX < 0 ? safeIndex + 1 : safeIndex - 1, true);
         }
       }}
-      className="bg-background py-4 sm:py-5 lg:py-6"
+      className="bg-background md:py-5 lg:py-6"
     >
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
 
-      <Container>
-        {/* Framed Banner with outer spacing so it sits naturally inside the page grid */}
-        <div className="relative h-[325px] w-full overflow-hidden rounded-2xl border border-border/70 bg-primary text-primary-foreground shadow-[0_18px_42px_-28px_rgba(22,20,17,0.38)] sm:h-[350px] md:h-[380px] lg:h-[415px] xl:h-[440px] 2xl:h-[470px]">
+      <div className="mx-auto w-full max-w-[1600px] md:px-6 lg:px-8 xl:px-12">
+        {/* Full-bleed 4:5 portrait on mobile; framed with outer spacing on tablet/desktop */}
+        <div className="relative aspect-[4/5] max-h-[540px] w-full overflow-hidden bg-primary text-primary-foreground md:aspect-auto md:max-h-none md:h-[380px] md:rounded-2xl md:border md:border-border/70 md:shadow-[0_18px_42px_-28px_rgba(22,20,17,0.38)] lg:h-[415px] xl:h-[440px] 2xl:h-[470px]">
           {banners.map((banner, index) => {
             const isActive = index === safeIndex;
             const isMounted =
@@ -197,9 +196,9 @@ export function HeroBannerCarousel({
                   alt={bannerAlt}
                   desktopWidth={1600}
                   desktopHeight={600}
-                  mobileWidth={900}
-                  mobileHeight={900}
-                  sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1600px) calc(100vw - 6rem), 1504px"
+                  mobileWidth={800}
+                  mobileHeight={1000}
+                  sizes="(max-width: 767px) 100vw, (max-width: 1600px) calc(100vw - 6rem), 1504px"
                   isLcp={index === 0}
                   className="h-full w-full object-cover object-center"
                 />
@@ -285,7 +284,7 @@ export function HeroBannerCarousel({
             </div>
           ) : null}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

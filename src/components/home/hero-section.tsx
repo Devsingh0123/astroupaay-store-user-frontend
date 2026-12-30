@@ -1,6 +1,5 @@
 import { getHomepageHeroBanners } from "@/lib/api/server-catalog";
 import { DEFAULT_COUNTRY, type MarketCountry } from "@/lib/market";
-import { Container } from "@/components/ui/container";
 import { Skeleton } from "@/components/ui/skeleton";
 import { HeroBannerCarousel } from "@/components/home/hero-banner-carousel";
 
@@ -23,10 +22,10 @@ export function HeroSkeleton() {
     <section
       aria-busy="true"
       aria-label="Loading featured banner"
-      className="bg-background py-4 sm:py-5 lg:py-6"
+      className="bg-background md:py-5 lg:py-6"
     >
-      <Container>
-        <div className="relative h-[325px] w-full overflow-hidden rounded-2xl border border-border/70 bg-primary text-primary-foreground sm:h-[350px] md:h-[380px] lg:h-[415px] xl:h-[440px] 2xl:h-[470px]">
+      <div className="mx-auto w-full max-w-[1600px] md:px-6 lg:px-8 xl:px-12">
+        <div className="relative aspect-[4/5] max-h-[540px] w-full overflow-hidden bg-primary text-primary-foreground md:aspect-auto md:max-h-none md:h-[380px] md:rounded-2xl md:border md:border-border/70 lg:h-[415px] xl:h-[440px] 2xl:h-[470px]">
           <div className="absolute inset-0">
             <div className="flex h-full w-full flex-col justify-end px-5 pt-4 pb-11 sm:px-8 md:justify-center md:px-10 md:py-6 md:pb-10 lg:px-12 lg:py-8 lg:pb-11 xl:px-14">
               <div className="max-w-lg space-y-2 sm:space-y-2.5 md:max-w-sm lg:max-w-lg lg:space-y-3">
@@ -46,7 +45,7 @@ export function HeroSkeleton() {
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
