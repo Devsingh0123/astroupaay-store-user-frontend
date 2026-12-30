@@ -23,7 +23,7 @@ export interface HeroBannerCarouselProps {
 const AUTOPLAY_INTERVAL_MS = 4000;
 const SWIPE_THRESHOLD_PX = 48;
 const HERO_CTA_CLASS =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-gold px-6 text-sm font-semibold text-primary transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50";
+  "inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-gold px-5 text-xs font-semibold text-primary transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50 sm:text-sm lg:h-11 lg:px-6";
 
 function HeroCtaLink({ cta, label }: { cta: SafeCtaHref; label: string }) {
   if (cta.isExternal) {
@@ -153,105 +153,111 @@ export function HeroBannerCarousel({
           goToSlide(deltaX < 0 ? safeIndex + 1 : safeIndex - 1, true);
         }
       }}
-      className="relative overflow-hidden bg-primary text-primary-foreground"
+      className="bg-background py-4 sm:py-5 lg:py-6"
     >
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
 
-      {/* Full-Bleed Art-Directed Banner Media (mounts active + adjacent slides only) */}
-      <div className="relative min-h-[380px] sm:min-h-[420px] lg:min-h-[460px]">
-        {banners.map((banner, index) => {
-          const isActive = index === safeIndex;
-          const isMounted =
-            !hasMultiple ||
-            isActive ||
-            index === prevIndex ||
-            index === nextIndex;
+      <Container>
+        {/* Framed Banner with outer spacing so it sits naturally inside the page grid */}
+        <div className="relative h-[325px] w-full overflow-hidden rounded-2xl border border-border/70 bg-primary text-primary-foreground shadow-[0_18px_42px_-28px_rgba(22,20,17,0.38)] sm:h-[350px] md:h-[380px] lg:h-[415px] xl:h-[440px] 2xl:h-[470px]">
+          {banners.map((banner, index) => {
+            const isActive = index === safeIndex;
+            const isMounted =
+              !hasMultiple ||
+              isActive ||
+              index === prevIndex ||
+              index === nextIndex;
 
-          if (!isMounted) {
-            return null;
-          }
+            if (!isMounted) {
+              return null;
+            }
 
-          const bannerAlt = banner.altText?.trim() || banner.title;
+            const bannerAlt = banner.altText?.trim() || banner.title;
 
-          return (
-            <motion.div
-              key={banner.id}
-              aria-hidden={!isActive || undefined}
-              initial={false}
-              animate={{ opacity: isActive ? 1 : 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: "easeOut" }}
+            return (
+              <motion.div
+                key={banner.id}
+                aria-hidden={!isActive || undefined}
+                initial={false}
+                animate={{ opacity: isActive ? 1 : 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.35,
+                  ease: "easeOut",
+                }}
+                className={cn(
+                  "absolute inset-0 h-full w-full",
+                  !isActive && "pointer-events-none"
+                )}
+              >
+                <ResponsiveBannerImage
+                  imageUrl={banner.imageUrl}
+                  mobileImageUrl={banner.mobileImageUrl}
+                  alt={bannerAlt}
+                  desktopWidth={1600}
+                  desktopHeight={600}
+                  mobileWidth={900}
+                  mobileHeight={900}
+                  sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1600px) calc(100vw - 6rem), 1504px"
+                  isLcp={index === 0}
+                  className="h-full w-full object-cover object-center"
+                />
+              </motion.div>
+            );
+          })}
+
+          {/* Adaptive Scrim: Bottom-Up on Mobile, Left-to-Right on Tablet/Desktop (≥768px) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/50 via-60% to-primary/15 md:bg-gradient-to-r md:from-primary/78 md:via-primary/42 md:via-48% md:to-transparent"
+          />
+
+          {/* Foreground Content (Positioned cleanly away from right-side focal subjects on ≥768px) */}
+          <div className="absolute inset-0 z-10">
+            <div
               className={cn(
-                "absolute inset-0",
-                !isActive && "pointer-events-none"
+                "flex h-full w-full flex-col justify-end px-5 pt-4 sm:px-8 md:justify-center md:px-10 md:py-6 lg:px-12 lg:py-8 xl:px-14",
+                hasMultiple ? "pb-11 md:pb-10 lg:pb-11" : "pb-6 md:pb-6"
               )}
             >
-              <ResponsiveBannerImage
-                imageUrl={banner.imageUrl}
-                mobileImageUrl={banner.mobileImageUrl}
-                alt={bannerAlt}
-                desktopWidth={1920}
-                desktopHeight={640}
-                mobileWidth={800}
-                mobileHeight={1000}
-                sizes="100vw"
-                isLcp={index === 0}
-              />
-            </motion.div>
-          );
-        })}
+              <div className="max-w-lg space-y-2 sm:space-y-2.5 md:max-w-sm lg:max-w-lg lg:space-y-3">
+                {currentBanner.badgeText ? (
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-primary/80 px-3 py-1 text-[11px] font-medium text-gold backdrop-blur-xs sm:text-xs">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rounded-full bg-gold"
+                    />
+                    <span>{currentBanner.badgeText}</span>
+                  </div>
+                ) : null}
 
-        {/* Light Directional Scrim for Text Legibility Without Darkening the Banner */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/55 via-primary/20 via-45% to-transparent lg:bg-gradient-to-r lg:from-primary/55 lg:via-primary/22 lg:via-50% lg:to-transparent"
-        />
+                <h1 className="font-editorial line-clamp-2 text-[1.65rem] leading-[1.08] text-primary-foreground drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] sm:text-3xl md:text-[2.15rem] lg:text-[2.65rem] xl:text-[2.9rem]">
+                  {currentBanner.title}
+                </h1>
 
-        {/* Foreground Content */}
-        <Container
-          className={cn(
-            "relative z-10 flex min-h-[380px] flex-col justify-end pt-10 sm:min-h-[420px] sm:pt-12 lg:min-h-[460px] lg:justify-center lg:py-14",
-            hasMultiple ? "pb-14 sm:pb-16" : "pb-9 sm:pb-11"
-          )}
-        >
-          <div className="max-w-2xl space-y-4">
-            {currentBanner.badgeText ? (
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-primary/75 px-3.5 py-1.5 text-xs font-medium text-gold backdrop-blur-xs">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 shrink-0 rounded-full bg-gold"
-                />
-                <span>{currentBanner.badgeText}</span>
+                {currentBanner.subtitle ? (
+                  <p className="line-clamp-2 max-w-sm text-xs leading-relaxed text-primary-foreground/95 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)] sm:text-sm md:line-clamp-3 md:max-w-[290px] lg:max-w-md lg:text-[0.95rem]">
+                    {currentBanner.subtitle}
+                  </p>
+                ) : null}
+
+                {cta ? (
+                  <div className="pt-0.5 sm:pt-1">
+                    <HeroCtaLink cta={cta} label={ctaLabel} />
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-
-            <h1 className="font-editorial line-clamp-3 text-3xl leading-[1.06] text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)] sm:text-4xl lg:text-[3.25rem]">
-              {currentBanner.title}
-            </h1>
-
-            {currentBanner.subtitle ? (
-              <p className="line-clamp-3 max-w-xl text-base leading-relaxed text-primary-foreground/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] sm:text-lg">
-                {currentBanner.subtitle}
-              </p>
-            ) : null}
-
-            {cta ? (
-              <div className="pt-1">
-                <HeroCtaLink cta={cta} label={ctaLabel} />
-              </div>
-            ) : null}
+            </div>
           </div>
-        </Container>
 
-        {/* Centered Slide Dots */}
-        {hasMultiple ? (
-          <div className="absolute inset-x-0 bottom-4 z-20 sm:bottom-5">
-            <Container>
+          {/* Centered Slide Dots */}
+          {hasMultiple ? (
+            <div className="absolute inset-x-0 bottom-2 z-20 sm:bottom-3">
               <div
                 role="group"
                 aria-label="Banner slide navigation"
-                className="flex flex-wrap items-center justify-center gap-1"
+                className="flex flex-wrap items-center justify-center gap-1 px-4"
               >
                 {banners.map((banner, index) => {
                   const isActive = index === safeIndex;
@@ -276,10 +282,10 @@ export function HeroBannerCarousel({
                   );
                 })}
               </div>
-            </Container>
-          </div>
-        ) : null}
-      </div>
+            </div>
+          ) : null}
+        </div>
+      </Container>
     </section>
   );
 }

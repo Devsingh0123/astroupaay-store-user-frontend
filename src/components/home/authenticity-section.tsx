@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, Eye, ReceiptText } from "lucide-react";
 import {
   DEFAULT_COUNTRY,
-  getMarketPricingCopy,
   localizePath,
   type MarketCountry,
 } from "@/lib/market";
@@ -15,24 +14,39 @@ export function AuthenticitySection({
 }: {
   country?: MarketCountry;
 }) {
-  const pricingCopy = getMarketPricingCopy(country);
-  const standardLedger = [
+  const isUs = country === "US";
+  const pricingPillar = isUs
+    ? {
+        title: "Upfront Tax-Inclusive Pricing",
+        detail:
+          "Every piece is priced in USD inclusive of applicable taxes with live inventory status—no surprise fees at checkout.",
+      }
+    : {
+        title: "Upfront GST-Inclusive Pricing",
+        detail:
+          "Every piece is priced in INR inclusive of GST with live inventory status—no surprise fees at checkout.",
+      };
+
+  const promises = [
     {
-      step: "01",
-      title: "Clear Product Details",
+      id: "details",
+      icon: Eye,
+      title: "Honest Listing Details",
       detail:
-        "Key specifications, materials, and any accompanying product documentation are displayed directly on each listing.",
+        "Clear photography, material specifications, and any accompanying documentation are shown directly on each product page.",
     },
     {
-      step: "02",
-      title: pricingCopy.standardTitle,
-      detail: pricingCopy.standardDetail,
+      id: "pricing",
+      icon: ReceiptText,
+      title: pricingPillar.title,
+      detail: pricingPillar.detail,
     },
     {
-      step: "03",
-      title: "Ethical, Respectful Guidance",
+      id: "guidance",
+      icon: BookOpen,
+      title: "Respectful Cultural Context",
       detail:
-        "Traditional significance and care notes are shared for cultural context without medical, financial, or guaranteed outcome claims.",
+        "Care notes and traditional significance are shared thoughtfully for personal reflection—never exaggerated guarantees.",
     },
   ] as const;
 
@@ -45,89 +59,91 @@ export function AuthenticitySection({
     <section
       id="astroupaay-standard"
       aria-labelledby="authenticity-heading"
-      className="relative overflow-hidden bg-primary text-primary-foreground"
+      className="bg-background py-14 lg:py-20"
     >
-      {/* Subtle Emblem Watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/2 hidden -translate-y-1/2 opacity-[0.06] lg:block"
-      >
-        <Image
-          src={siteConfig.brandAssets.emblem}
-          alt=""
-          width={420}
-          height={420}
-          loading="lazy"
-          className="size-[420px] object-contain"
-        />
-      </div>
+      <Container>
+        <div className="overflow-hidden rounded-2xl border border-border/90 bg-surface-warm/55 p-6 sm:p-9 lg:p-12 xl:p-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            {/* Left Shopper Promise Column with Uncut Emblem Seal */}
+            <div className="space-y-5 lg:col-span-5">
+              <div className="inline-flex items-center gap-3">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-full border border-accent/25 bg-card p-1.5 shadow-xs">
+                  <Image
+                    src={siteConfig.brandAssets.emblem}
+                    alt="AstroUpaay emblem"
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    className="size-full object-contain"
+                  />
+                </div>
+                <span className="text-sm font-medium text-accent-soft-foreground">
+                  Our Promise to Every Shopper
+                </span>
+              </div>
 
-      <Container className="relative py-16 lg:py-22">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          {/* Left Editorial Manifesto */}
-          <div className="space-y-5 lg:col-span-5">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold/80">
-              THE ASTROUPAAY STANDARD
-            </p>
-
-            <h2
-              id="authenticity-heading"
-              className="font-editorial text-3xl leading-[1.08] tracking-[-0.015em] text-primary-foreground sm:text-4xl lg:text-[2.95rem]"
-            >
-              Curated with care, presented with clarity.
-            </h2>
-
-            <p className="max-w-md text-sm leading-relaxed text-primary-foreground/78 sm:text-base">
-              Every gemstone, Rudraksha, and sacred piece is presented with
-              clear photography, {pricingCopy.standardManifestoPhrase}, and
-              respectful cultural context.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-6 pt-2">
-              <Link
-                href={localizePath("/products", country)}
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-gold px-6 text-[13px] font-semibold text-primary transition-colors hover:bg-gold-hover focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50"
+              <h2
+                id="authenticity-heading"
+                className="font-editorial text-3xl leading-[1.08] tracking-[-0.015em] text-foreground sm:text-4xl lg:text-[2.75rem]"
               >
-                <span>Explore Collection</span>
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
+                Thoughtful clarity before every order.
+              </h2>
 
-              <a
-                href={conciergeHref}
-                target={isWhatsappExternal ? "_blank" : undefined}
-                rel={isWhatsappExternal ? "noopener noreferrer" : undefined}
-                className="text-[13px] font-medium text-primary-foreground/80 underline-offset-4 transition-colors hover:text-gold hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-gold/50"
-              >
-                Contact Us
-              </a>
-            </div>
-          </div>
+              <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
+                Choosing a gemstone, Rudraksha, or sacred frame is personal. We
+                lay out the details, final pricing, and care guidance upfront so
+                you can select each piece with complete confidence.
+              </p>
 
-          {/* Right Hairline-Divided Numbered Standard Ledger */}
-          <div className="lg:col-span-7">
-            <ul className="divide-y divide-white/12 border-y border-white/12">
-              {standardLedger.map((entry) => (
-                <li
-                  key={entry.step}
-                  className="flex items-start gap-5 py-5 sm:gap-7 sm:py-6"
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <Link
+                  href={localizePath("/products", country)}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-editorial shrink-0 text-3xl leading-none text-gold/85 tabular-nums sm:text-4xl"
-                  >
-                    {entry.step}
-                  </span>
-                  <div className="space-y-1">
-                    <h3 className="font-sans text-base font-semibold leading-snug text-primary-foreground sm:text-lg">
-                      {entry.title}
-                    </h3>
-                    <p className="max-w-xl text-sm leading-relaxed text-primary-foreground/72">
-                      {entry.detail}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                  <span>Browse All Pieces</span>
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+
+                <a
+                  href={conciergeHref}
+                  target={isWhatsappExternal ? "_blank" : undefined}
+                  rel={isWhatsappExternal ? "noopener noreferrer" : undefined}
+                  className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground underline decoration-accent/45 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+                >
+                  Ask Our Team
+                </a>
+              </div>
+            </div>
+
+            {/* Right Structured Promise Cards */}
+            <div className="lg:col-span-7">
+              <ul className="grid grid-cols-1 gap-3.5 sm:gap-4">
+                {promises.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li
+                      key={item.id}
+                      className="flex items-start gap-4 rounded-xl border border-border/80 bg-card p-5 transition-colors hover:border-accent/35 sm:gap-5 sm:p-6"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"
+                      >
+                        <Icon className="size-5" />
+                      </span>
+                      <div className="space-y-1">
+                        <h3 className="font-sans text-[0.95rem] font-semibold leading-snug text-foreground sm:text-base">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
       </Container>

@@ -70,12 +70,12 @@ function PromoBannerCard({
 
   const mediaAspectClass = single
     ? cn(
-        hasMobileArtwork ? "aspect-[4/5]" : "aspect-[16/9]",
-        "md:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[380px]"
+        hasMobileArtwork ? "aspect-square" : "aspect-[8/3]",
+        "md:aspect-[8/3] xl:col-span-8 xl:aspect-[8/3]"
       )
     : cn(
-        hasMobileArtwork ? "aspect-[4/5]" : "aspect-[16/9]",
-        "md:aspect-[16/9]"
+        hasMobileArtwork ? "aspect-square" : "aspect-[8/3]",
+        "md:aspect-[8/3]"
       );
 
   return (
@@ -88,14 +88,13 @@ function PromoBannerCard({
       <div
         className={cn(
           single
-            ? "grid grid-cols-1 md:grid-cols-12 md:items-stretch"
+            ? "grid grid-cols-1 xl:grid-cols-12 xl:items-stretch"
             : "flex flex-1 flex-col"
         )}
       >
         <div
           className={cn(
             "relative w-full overflow-hidden bg-surface-warm",
-            single && "md:col-span-6",
             mediaAspectClass
           )}
         >
@@ -105,12 +104,12 @@ function PromoBannerCard({
             alt={bannerAlt}
             desktopWidth={1600}
             desktopHeight={600}
-            mobileWidth={800}
-            mobileHeight={1000}
+            mobileWidth={900}
+            mobileHeight={900}
             sizes={
               single
-                ? "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 58vw"
-                : "(max-width: 767px) 100vw, 50vw"
+                ? "(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) calc(100vw - 4rem), 64vw"
+                : "(max-width: 767px) calc(100vw - 2rem), 48vw"
             }
             isLcp={false}
             className="transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -121,7 +120,7 @@ function PromoBannerCard({
           className={cn(
             "flex flex-col bg-surface-subtle/40",
             single
-              ? "justify-center p-6 sm:p-9 md:col-span-6 lg:col-span-5 lg:p-12 xl:p-14"
+              ? "justify-center p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-8 xl:col-span-4 xl:flex-col xl:items-start xl:justify-center xl:gap-0 xl:p-10"
               : "flex-1 justify-between p-6 sm:p-8"
           )}
         >
@@ -159,7 +158,11 @@ function PromoBannerCard({
           </div>
 
           {cta ? (
-            <div className={cn(single ? "mt-7" : "mt-6 pt-1")}>
+            <div
+              className={cn(
+                single ? "mt-6 shrink-0 md:mt-0 xl:mt-7" : "mt-6 pt-1"
+              )}
+            >
               <PromoCtaLink cta={cta} label={ctaLabel} />
             </div>
           ) : null}
