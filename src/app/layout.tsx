@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Marcellus } from "next/font/google";
 import { publicEnv } from "@/lib/env";
 import { siteConfig } from "@/lib/site";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta-sans",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
+const marcellus = Marcellus({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
   style: ["normal"],
-  variable: "--font-cormorant-garamond",
+  variable: "--font-marcellus",
   display: "swap",
 });
 
@@ -55,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${plusJakartaSans.variable} ${cormorantGaramond.variable} h-full`}
+      className={`${dmSans.variable} ${marcellus.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <AppProviders>

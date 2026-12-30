@@ -52,7 +52,7 @@ export function ProductCardAction({
         href={productHref}
         className={cn(
           buttonVariants({ variant: "outline", size: "sm" }),
-          "h-9 w-full rounded-lg border-border/80 bg-transparent px-3 text-[12px] font-medium whitespace-nowrap text-muted-foreground shadow-none transition-colors duration-200 hover:border-foreground/25 hover:bg-surface-subtle/60 hover:text-foreground sm:h-10"
+          "h-9 w-full rounded-lg border-border/80 bg-transparent px-3 text-[13px] font-medium whitespace-nowrap text-muted-foreground shadow-none transition-colors duration-200 hover:border-foreground/25 hover:bg-surface-subtle/60 hover:text-foreground sm:h-10 sm:text-sm"
         )}
       >
         <span>View Details</span>
@@ -65,8 +65,8 @@ export function ProductCardAction({
       <Link
         href={productHref}
         className={cn(
-          buttonVariants({ variant: "outline", size: "sm" }),
-          "h-9 w-full rounded-lg border-foreground/15 bg-transparent px-3 text-[12px] font-medium tracking-[0.015em] whitespace-nowrap text-foreground shadow-none transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:h-10"
+          buttonVariants({ variant: "default", size: "sm" }),
+          "h-9 w-full rounded-lg border border-primary bg-primary px-3 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap text-primary-foreground shadow-none transition-all duration-200 hover:border-primary/85 hover:bg-primary/85 hover:shadow-sm active:scale-[0.99] sm:h-10 sm:text-sm"
         )}
       >
         <span>Select Options</span>
@@ -129,24 +129,24 @@ export function ProductCardAction({
   return (
     <Button
       type="button"
-      variant={justAdded ? "secondary" : "outline"}
+      variant={justAdded ? "secondary" : "default"}
       size="sm"
       disabled={isAdding}
       onClick={() => void handleQuickAdd()}
       className={cn(
-        "h-9 w-full gap-1.5 rounded-lg border-foreground/15 bg-card/70 px-3 text-[12px] font-medium tracking-[0.015em] whitespace-nowrap text-foreground shadow-none transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:h-10",
+        "h-9 w-full gap-1.5 rounded-lg border border-primary bg-primary px-3 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap text-primary-foreground shadow-none transition-all duration-200 hover:border-primary/85 hover:bg-primary/85 hover:shadow-sm active:scale-[0.99] sm:h-10 sm:text-sm",
         justAdded &&
-          "border-success/25 bg-success-soft text-success hover:border-success/25 hover:bg-success-soft hover:text-success"
+          "border-success/25 bg-success-soft text-success hover:border-success/25 hover:bg-success-soft hover:text-success hover:shadow-none"
       )}
     >
       {isAdding ? (
         <>
-          <Loader2 aria-hidden="true" className="size-3.5 shrink-0 animate-spin" />
+          <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin" />
           <span>Adding…</span>
         </>
       ) : justAdded ? (
         <>
-          <Check aria-hidden="true" className="size-3.5 shrink-0" />
+          <Check aria-hidden="true" className="size-4 shrink-0" />
           <span>Added to Bag</span>
         </>
       ) : (
