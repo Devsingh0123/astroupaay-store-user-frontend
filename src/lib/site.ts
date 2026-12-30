@@ -23,6 +23,9 @@ export interface ComingSoonFeatureInfo {
   darkBadgeIcon?: boolean;
 }
 
+const WHATSAPP_PREFILL_TEXT =
+  "Namaste AstroUpaay! I need help with a product or order.";
+
 export const siteConfig = {
   name: "AstroUpaay",
   fullName: "AstroUpaay Store",
@@ -32,7 +35,10 @@ export const siteConfig = {
   ethicalDisclaimer:
     "Traditional spiritual and astrological significance is shared for cultural and personal guidance only and does not represent medical, legal, or guaranteed outcome claims.",
   supportEmail: "support@astroupaay.com",
-  whatsappHref: null as string | null,
+  whatsappHref:
+    `https://wa.me/919315550996?text=${encodeURIComponent(WHATSAPP_PREFILL_TEXT)}` as
+      | string
+      | null,
   brandAssets: {
     logo: "/astroupaayLogo.svg",
     emblem: "/astroupaayEmblem.svg",
@@ -45,28 +51,14 @@ export const siteConfig = {
       name: "Instagram",
       ariaLabel: "Follow AstroUpaay on Instagram",
       iconSrc: "/brandLogos/instagram.svg",
-      href: null,
+      href: "https://www.instagram.com/astroupaay_com/",
     },
     {
       id: "facebook",
       name: "Facebook",
       ariaLabel: "Follow AstroUpaay on Facebook",
       iconSrc: "/brandLogos/facebook.svg",
-      href: null,
-    },
-    {
-      id: "x",
-      name: "X",
-      ariaLabel: "Follow AstroUpaay on X",
-      iconSrc: "/brandLogos/x.svg",
-      href: null,
-    },
-    {
-      id: "linkedin",
-      name: "LinkedIn",
-      ariaLabel: "Follow AstroUpaay on LinkedIn",
-      iconSrc: "/brandLogos/linkedin-badge.svg",
-      href: null,
+      href: "https://www.facebook.com/astroupaay/",
     },
   ] satisfies SocialLinkItem[],
   appDownloadLinks: [

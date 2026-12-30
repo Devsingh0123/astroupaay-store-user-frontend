@@ -41,16 +41,17 @@ describe("siteConfig footer assets and Coming Soon channels", () => {
     assert.deepEqual(appLabels, ["App Store", "Google Play"]);
   });
 
-  it("keeps WhatsApp and social links null until AstroUpaay accounts are ready", () => {
-    assert.equal(siteConfig.whatsappHref, null);
+  it("configures official Instagram, Facebook, and WhatsApp links only", () => {
+    assert.ok(siteConfig.whatsappHref?.startsWith("https://wa.me/919315550996?text="));
+    const parsedWhatsapp = new URL(siteConfig.whatsappHref);
+    assert.match(parsedWhatsapp.searchParams.get("text") ?? "", /AstroUpaay/i);
 
     const byId = Object.fromEntries(
       siteConfig.socialLinks.map((social) => [social.id, social.href])
     );
-    assert.equal(byId.instagram, null);
-    assert.equal(byId.facebook, null);
-    assert.equal(byId.x, null);
-    assert.equal(byId.linkedin, null);
+    assert.deepEqual(Object.keys(byId), ["instagram", "facebook"]);
+    assert.equal(byId.instagram, "https://www.instagram.com/astroupaay_com/");
+    assert.equal(byId.facebook, "https://www.facebook.com/astroupaay/");
   });
 
   it("maps unlaunched social, support, and app channels to /coming-soon metadata", () => {
