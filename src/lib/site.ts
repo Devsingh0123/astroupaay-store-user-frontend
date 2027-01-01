@@ -31,7 +31,7 @@ export const siteConfig = {
   fullName: "AstroUpaay Store",
   tagline: "Curated Gemstones, Rudraksha & Sacred Craft",
   description:
-    "Curated gemstones, Rudraksha, bracelets, Yantras, and spiritual essentials presented with transparent regional pricing and ethical cultural guidance.",
+    "Handpicked Vedic gemstones, Rudraksha malas, Yantras, and crystal bracelets—offered with upfront all-inclusive pricing and honest care guidance.",
   ethicalDisclaimer:
     "Traditional spiritual and astrological significance is shared for cultural and personal guidance only and does not represent medical, legal, or guaranteed outcome claims.",
   supportEmail: "support@astroupaay.com",

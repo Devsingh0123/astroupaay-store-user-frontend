@@ -278,8 +278,8 @@ export async function SiteFooter({
                 </div>
 
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Curated sacred collections, order tracking, and updates on iOS
-                  &amp; Android.
+                  Shop Vedic remedies, track deliveries live, and get instant
+                  order alerts on iOS &amp; Android.
                 </p>
               </div>
             </div>
