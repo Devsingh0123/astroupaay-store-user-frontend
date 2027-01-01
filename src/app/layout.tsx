@@ -1,23 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Marcellus } from "next/font/google";
+import { Manrope, Playfair_Display } from "next/font/google";
 import { publicEnv } from "@/lib/env";
 import { siteConfig } from "@/lib/site";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal"],
-  variable: "--font-dm-sans",
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const marcellus = Marcellus({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal"],
-  variable: "--font-marcellus",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair-display",
   display: "swap",
 });
 
@@ -57,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${dmSans.variable} ${marcellus.variable} h-full`}
+      className={`${manrope.variable} ${playfairDisplay.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <AppProviders>
